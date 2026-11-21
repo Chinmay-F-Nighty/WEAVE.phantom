@@ -8,3 +8,4 @@
 [node name="Worldmap" parent="." unique_id=1675340803 instance=ExtResource("1_0xm2m")]
 
 [node name="Player" parent="." unique_id=952662372 instance=ExtResource("2_h2yge")]
+position = Vector2(0, 1)
