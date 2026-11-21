@@ -2,23 +2,36 @@ extends CharacterBody2D
 
 var speed : int
 var screen_size : Vector2
-
+var character_direction : Vector2
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
 func _ready():
 	screen_size = get_viewport_rect().size
 	position = screen_size / 2
-	speed = 150
+	speed = 11150
+ 
 
-func get_input():
-	#input
-	var input_dir = Input.get_vector("left", "right","down","up")
-	velocity = input_dir * speed
-
-func _physics_process(_delta): 
+func _physics_process(delta: float) -> void:
+	if Input.is_action_pressed("left") or Input.is_action_pressed("right") or Input.is_action_pressed("up") or Input.is_action_pressed("down"):
+		character_direction.x = Input.get_axis("left" , "right")
+		character_direction.y = Input.get_axis("up" , "down")
+		character_direction = character_direction.normalized()
+		
+		if character_direction.x < 0 && character_direction.y == 0:
+			animated_sprite_2d.animation = "player_left"
+		elif character_direction.x > 0 && character_direction.y == 0:
+			animated_sprite_2d.animation = "player_right"
+		elif character_direction.y < 0:
+			animated_sprite_2d.animation = "player_up"
+		elif character_direction.y > 0:
+			animated_sprite_2d.animation = "player_down"
+			
+		velocity = character_direction * speed * delta
+		
+	else: 
+		velocity = Vector2(0,0)
 	#player_movement
-	get_input()
 	move_and_slide()
-
 	#player_anim
 	if velocity.length() != 0:
 		$AnimatedSprite2D.play()
