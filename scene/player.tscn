@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c5jklw3cxeep3"]
+
+[ext_resource type="Texture2D" uid="uid://clnkr1xngm2q1" path="res://Images/Player anim.png" id="1_4flbx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(5, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(5, 64, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hae68"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onrkg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3pqv")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1d2k5"]
+size = Vector2(12.75, 8.75)
+
+[node name="Player" type="CharacterBody2D" unique_id=952662372]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1967573957]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_hae68")
+animation = &"walk_down"
+frame_progress = 0.339343
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=649829216]
+position = Vector2(0, -2)
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_1d2k5")
