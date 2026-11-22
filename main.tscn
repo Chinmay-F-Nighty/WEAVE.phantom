@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://pdfo4ncrghu5" path="res://scene/scenes.tscn" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://c5jklw3cxeep3" path="res://scene/player.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://cmngtesiru1hr" path="res://scene/cannon_spawner.tscn" id="3_h2yge"]
 
 [node name="Main" type="Node" unique_id=1410332414]
 
@@ -9,3 +10,5 @@
 
 [node name="Player" parent="." unique_id=952662372 instance=ExtResource("2_h2yge")]
 position = Vector2(0, 1)
+
+[node name="Cannon Spawner" parent="." unique_id=1881000358 instance=ExtResource("3_h2yge")]
