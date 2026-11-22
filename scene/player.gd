@@ -17,7 +17,15 @@ func _physics_process(delta: float) -> void:
 		character_direction.y = Input.get_axis("up" , "down")
 		character_direction = character_direction.normalized()
 		
-		if character_direction.x < 0 && character_direction.y == 0:
+		if character_direction.x < 0 && character_direction.y < 0:
+			animated_sprite_2d.animation = "player_upleft"
+		elif character_direction.x > 0 && character_direction.y < 0:
+			animated_sprite_2d.animation = "player_upright"
+		elif character_direction.x < 0 && character_direction.y > 0:
+			animated_sprite_2d.animation = "player_downleft"
+		elif character_direction.x > 0 && character_direction.y > 0:
+			animated_sprite_2d.animation = "player_downright"
+		elif character_direction.x < 0 && character_direction.y == 0:
 			animated_sprite_2d.animation = "player_left"
 		elif character_direction.x > 0 && character_direction.y == 0:
 			animated_sprite_2d.animation = "player_right"
@@ -25,6 +33,7 @@ func _physics_process(delta: float) -> void:
 			animated_sprite_2d.animation = "player_up"
 		elif character_direction.y > 0:
 			animated_sprite_2d.animation = "player_down"
+	
 			
 		velocity = character_direction * speed * delta
 		

@@ -14,6 +14,22 @@ region = Rect2(5, 48, 16, 16)
 atlas = ExtResource("1_4flbx")
 region = Rect2(5, 64, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_2fvbb"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(101, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ml7e8"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(101, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihjo1"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(117, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dk1vr"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(117, 64, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_fvtld"]
 atlas = ExtResource("1_4flbx")
 region = Rect2(37, 48, 16, 16)
@@ -38,6 +54,22 @@ region = Rect2(53, 48, 16, 16)
 atlas = ExtResource("1_4flbx")
 region = Rect2(53, 64, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_34jf3"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(69, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7b46"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(69, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j4wxg"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(85, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bup7g"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(85, 64, 16, 16)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_rgf7s"]
 resource_local_to_scene = true
 animations = [{
@@ -50,6 +82,28 @@ animations = [{
 }],
 "loop": 1,
 "name": &"player_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2fvbb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ml7e8")
+}],
+"loop": 1,
+"name": &"player_downleft",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ihjo1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dk1vr")
+}],
+"loop": 1,
+"name": &"player_downright",
 "speed": 5.0
 }, {
 "frames": [{
@@ -84,6 +138,28 @@ animations = [{
 "loop": 1,
 "name": &"player_up",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_34jf3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u7b46")
+}],
+"loop": 1,
+"name": &"player_upleft",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j4wxg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bup7g")
+}],
+"loop": 1,
+"name": &"player_upright",
+"speed": 5.0
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=952662372]
@@ -97,5 +173,4 @@ shape = SubResource("RectangleShape2D_hae68")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1981031195]
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_rgf7s")
-animation = &"player_left"
-frame_progress = 0.064732745
+animation = &"player_upright"
