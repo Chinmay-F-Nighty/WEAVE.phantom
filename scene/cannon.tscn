@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b7dfhwnk6vf0l"]
+
+[ext_resource type="Script" uid="uid://b0wrs1ytudl1j" path="res://cannon.gd" id="1_lydm7"]
+[ext_resource type="Texture2D" uid="uid://cwgkpxskd3baa" path="res://Images/New Piskel (3).png" id="2_yunfy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23j6s"]
+atlas = ExtResource("2_yunfy")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rgf7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23j6s")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Cannon" type="Node2D" unique_id=1573055177]
+script = ExtResource("1_lydm7")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1192425898]
+target_position = Vector2(1000, 0)
+
+[node name="Line2D" type="Line2D" parent="." unique_id=248466664]
+z_index = 20
+width = 5.0
+default_color = Color(0.9490196, 0, 0, 1)
+
+[node name="Timer" type="Timer" parent="." unique_id=456475616]
+wait_time = 2.01
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1635880689]
+rotation = 3.1677725
+sprite_frames = SubResource("SpriteFrames_rgf7s")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
