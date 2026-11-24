@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b0wrs1ytudl1j" path="res://cannon.gd" id="1_lydm7"]
 [ext_resource type="Script" uid="uid://wlhxhlhycv8q" path="res://scene/ray_cast_2d.gd" id="2_p8uhr"]
 [ext_resource type="Texture2D" uid="uid://cwgkpxskd3baa" path="res://Images/New Piskel (3).png" id="2_yunfy"]
+[ext_resource type="Texture2D" uid="uid://ma5mx0fy5btb" path="res://Images/Objects lvl 1.png" id="4_p8uhr"]
 
 [sub_resource type="Curve" id="Curve_k5ked"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9688196, 0.92896175), 0.0, 0.0, 0, 0]
@@ -17,48 +18,76 @@ gradient = SubResource("Gradient_yunfy")
 fill_from = Vector2(0.51282054, 0)
 fill_to = Vector2(0.51282054, 1)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_23j6s"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_k5ked"]
 atlas = ExtResource("2_yunfy")
-region = Rect2(16, 16, 16, 16)
+region = Rect2(18, 19, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ouqfm"]
+atlas = ExtResource("4_p8uhr")
+region = Rect2(106, 51, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xqkem"]
+atlas = ExtResource("4_p8uhr")
+region = Rect2(89, 51, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgabk"]
+atlas = ExtResource("4_p8uhr")
+region = Rect2(72, 51, 17, 17)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rgf7s"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_23j6s")
+"texture": SubResource("AtlasTexture_k5ked")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ouqfm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xqkem")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fgabk")
 }],
 "loop": 1,
-"name": &"default",
-"speed": 5.0
+"name": &"charging",
+"speed": 2.0
 }]
 
 [node name="Cannon" type="Node2D" unique_id=1573055177]
 script = ExtResource("1_lydm7")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1192425898]
-target_position = Vector2(1000, 0)
+enabled = false
+target_position = Vector2(0, 0)
 collide_with_areas = true
 script = ExtResource("2_p8uhr")
+start_offset = Vector2(9.065, 5)
+end_offset = null
+color = Color(2.584, 0, 0.159, 1)
 
 [node name="Line2D" type="Line2D" parent="RayCast2D" unique_id=248466664]
+modulate = Color(2.584, 0, 0.159, 1)
 z_index = 20
 position = Vector2(4.19812, 0)
-scale = Vector2(1.973375, 1)
-points = PackedVector2Array(6, 0)
+scale = Vector2(1.08, 1.252)
+points = PackedVector2Array(9.628585, 0)
 width_curve = SubResource("Curve_k5ked")
 texture = SubResource("GradientTexture2D_yunfy")
 joint_mode = 2
 begin_cap_mode = 2
-end_cap_mode = 2
 antialiased = true
 
 [node name="Timer" type="Timer" parent="." unique_id=456475616]
 wait_time = 2.01
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1635880689]
-position = Vector2(0, 2)
+[node name="Canon" type="AnimatedSprite2D" parent="." unique_id=1635880689]
+position = Vector2(0.3999895, 3.011833)
 rotation = 3.1415927
-scale = Vector2(1, 0.958)
+scale = Vector2(1.3368394, 1.335)
 sprite_frames = SubResource("SpriteFrames_rgf7s")
+animation = &"charging"
+frame = 3
+frame_progress = 0.9646507
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

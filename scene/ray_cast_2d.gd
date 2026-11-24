@@ -4,6 +4,7 @@ extends RayCast2D
 @export var cast_speed := 7000.0
 @export var max_length := 1000.0
 @export var start_offset := Vector2(6, 0)
+@export var end_offset := Vector2(6, 5)
 
 func _physics_process(delta: float) -> void:
 	target_position.x = move_toward(
@@ -15,14 +16,15 @@ func _physics_process(delta: float) -> void:
 	force_raycast_update()
 	if is_colliding():
 		laser_end_position = to_local(get_collision_point())
+	laser_end_position += end_offset
+	if line_2d:
 		line_2d.set_point_position(1, laser_end_position)
-	#line_2d.points[1] = laser_end_position
+	
 
 @export var is_casting := false: set = set_is_casting
 
 func set_is_casting(new_value: bool) -> void:
-	if is_casting == new_value:
-		return
+	enabled = is_casting
 	is_casting = new_value
 	set_physics_process(is_casting)
 	
@@ -45,7 +47,8 @@ func set_color(new_color: Color) -> void:
 		
 func _ready() -> void:
 	set_color(Color(2.584, 0.0, 0.159, 1.0))
-	set_is_casting(is_casting)
 	line_2d.points = [start_offset, start_offset]
+	set_is_casting(is_casting)
+	
 	
 	

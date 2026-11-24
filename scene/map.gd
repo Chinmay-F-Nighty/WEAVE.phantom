@@ -1,7 +1,7 @@
 extends TileMap
 
-@export var spawn_interval: float = 3.0 
-@export var cannon_lifetime: float = 3.0 
+@export var spawn_interval: float = 4.0 
+@export var cannon_lifetime: float = 4.0 
 @export var cannon_scene: PackedScene = preload("res://scene/cannon.tscn")
 @onready var tilemap: TileMap = self
 var timer: Timer
@@ -43,7 +43,7 @@ func get_open_direction(cell: Vector2i) -> Vector2i:
 # spawn Cannon
 func _timer() -> void:
 	spawn_cannon()
-	timer.wait_time = max(timer.wait_time * 0.95, 0.1)
+	timer.wait_time = max(timer.wait_time * 0.95, 1)
 
 func _ready() -> void:
 	spawn_cannon()
