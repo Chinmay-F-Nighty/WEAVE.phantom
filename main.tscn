@@ -3,7 +3,16 @@
 [ext_resource type="PackedScene" uid="uid://pdfo4ncrghu5" path="res://scene/scenes.tscn" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://c5jklw3cxeep3" path="res://scene/player.tscn" id="2_h2yge"]
 
+[sub_resource type="Environment" id="Environment_rgf7s"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 1.99
+glow_hdr_threshold = 0.8
+
 [node name="Main" type="Node" unique_id=1410332414]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=43964093]
+environment = SubResource("Environment_rgf7s")
 
 [node name="Worldmap" parent="." unique_id=1675340803 instance=ExtResource("1_0xm2m")]
 

@@ -8,6 +8,15 @@
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9688196, 0.92896175), 0.0, 0.0, 0, 0]
 point_count = 2
 
+[sub_resource type="Gradient" id="Gradient_yunfy"]
+offsets = PackedFloat32Array(0, 0.29032257, 0.75930524, 1)
+colors = PackedColorArray(1, 0.015686275, 0, 1, 1, 1, 1, 1, 1, 0.9067002, 0.90521336, 1, 1, 0.015686275, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yunfy"]
+gradient = SubResource("Gradient_yunfy")
+fill_from = Vector2(0.51282054, 0)
+fill_to = Vector2(0.51282054, 1)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_23j6s"]
 atlas = ExtResource("2_yunfy")
 region = Rect2(16, 16, 16, 16)
@@ -28,15 +37,16 @@ script = ExtResource("1_lydm7")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1192425898]
 target_position = Vector2(1000, 0)
+collide_with_areas = true
 script = ExtResource("2_p8uhr")
 
 [node name="Line2D" type="Line2D" parent="RayCast2D" unique_id=248466664]
 z_index = 20
 position = Vector2(4.19812, 0)
 scale = Vector2(1.973375, 1)
-points = PackedVector2Array(0.40634942, 0, 6.335, 0)
-width = 6.0
+points = PackedVector2Array(6, 0)
 width_curve = SubResource("Curve_k5ked")
+texture = SubResource("GradientTexture2D_yunfy")
 joint_mode = 2
 begin_cap_mode = 2
 end_cap_mode = 2
