@@ -63,7 +63,6 @@ target_position = Vector2(0, 0)
 collide_with_areas = true
 script = ExtResource("2_p8uhr")
 start_offset = Vector2(9.065, 5)
-end_offset = null
 color = Color(2.584, 0, 0.159, 1)
 
 [node name="Line2D" type="Line2D" parent="RayCast2D" unique_id=248466664]
@@ -71,7 +70,7 @@ modulate = Color(2.584, 0, 0.159, 1)
 z_index = 20
 position = Vector2(4.19812, 0)
 scale = Vector2(1.08, 1.252)
-points = PackedVector2Array(9.628585, 0)
+points = PackedVector2Array(9.065, 5, 9.065, 5)
 width_curve = SubResource("Curve_k5ked")
 texture = SubResource("GradientTexture2D_yunfy")
 joint_mode = 2

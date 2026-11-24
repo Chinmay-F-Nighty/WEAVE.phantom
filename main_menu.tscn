@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://ddli06pl2etve"]
+
+[ext_resource type="Texture2D" uid="uid://dqnn7tqvmkyfd" path="res://Images/Player anim 2.png" id="1_7vrkn"]
+[ext_resource type="Script" uid="uid://cujyk13ey4es4" path="res://main_menu.gd" id="1_fu7sn"]
+[ext_resource type="FontFile" uid="uid://bmdyvprbpyqf3" path="res://PixelifySans-VariableFont_wght.ttf" id="2_fu7sn"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rgf7s"]
+texture = ExtResource("1_7vrkn")
+modulate_color = Color(0.641934, 0.641934, 0.641934, 0.96862745)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rgf7s"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.22352941)
+shadow_size = 2
+shadow_offset = Vector2(2.565, 2.21)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jix8l"]
+bg_color = Color(0.49747366, 0.49747366, 0.49747366, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.22352941)
+shadow_size = 2
+shadow_offset = Vector2(2.565, 2.21)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_glbon"]
+bg_color = Color(0.75819176, 0.7581918, 0.75819165, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.22352941)
+shadow_size = 2
+shadow_offset = Vector2(2.565, 2.21)
+
+[node name="Main menu" type="Control" unique_id=1491469217]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 2.0
+offset_top = -1.0
+offset_right = 281.0
+offset_bottom = 281.0
+script = ExtResource("1_fu7sn")
+
+[node name="Panel" type="Panel" parent="." unique_id=1501784346]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_rgf7s")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=945213426]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.75
+offset_top = -31.5
+offset_right = 56.5
+offset_bottom = 81.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Start" type="Button" parent="VBoxContainer" unique_id=800022195]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_rgf7s")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jix8l")
+theme_override_styles/hover = SubResource("StyleBoxFlat_glbon")
+text = "Start"
+
+[node name="Button2" type="Button" parent="VBoxContainer" unique_id=1110870220]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_rgf7s")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jix8l")
+theme_override_styles/hover = SubResource("StyleBoxFlat_glbon")
+text = "Exit"
+
+[node name="Label" type="Label" parent="." unique_id=1691741803]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -94.5
+offset_top = -117.0
+offset_right = 106.5
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(1.5975484, 0, 0.077020146, 0.23137255)
+theme_override_fonts/font = ExtResource("2_fu7sn")
+theme_override_font_sizes/font_size = 60
+text = "WEAVE"
+
+[node name="Label2" type="Label" parent="." unique_id=1423198973]
+layout_mode = 0
+offset_left = 189.0
+offset_top = 249.0
+offset_right = 449.0
+offset_bottom = 277.0
+text = "(as a slime)"
+
+[connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
