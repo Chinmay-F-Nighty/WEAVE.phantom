@@ -1,7 +1,12 @@
 [gd_scene format=3 uid="uid://b7dfhwnk6vf0l"]
 
 [ext_resource type="Script" uid="uid://b0wrs1ytudl1j" path="res://cannon.gd" id="1_lydm7"]
+[ext_resource type="Script" uid="uid://wlhxhlhycv8q" path="res://scene/ray_cast_2d.gd" id="2_p8uhr"]
 [ext_resource type="Texture2D" uid="uid://cwgkpxskd3baa" path="res://Images/New Piskel (3).png" id="2_yunfy"]
+
+[sub_resource type="Curve" id="Curve_k5ked"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9688196, 0.92896175), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_23j6s"]
 atlas = ExtResource("2_yunfy")
@@ -23,17 +28,27 @@ script = ExtResource("1_lydm7")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1192425898]
 target_position = Vector2(1000, 0)
+script = ExtResource("2_p8uhr")
 
-[node name="Line2D" type="Line2D" parent="." unique_id=248466664]
+[node name="Line2D" type="Line2D" parent="RayCast2D" unique_id=248466664]
 z_index = 20
-width = 5.0
-default_color = Color(0.9490196, 0, 0, 1)
+position = Vector2(4.19812, 0)
+scale = Vector2(1.973375, 1)
+points = PackedVector2Array(0.40634942, 0, 6.335, 0)
+width = 6.0
+width_curve = SubResource("Curve_k5ked")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
 
 [node name="Timer" type="Timer" parent="." unique_id=456475616]
 wait_time = 2.01
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1635880689]
-rotation = 3.1677725
+position = Vector2(0, 2)
+rotation = 3.1415927
+scale = Vector2(1, 0.958)
 sprite_frames = SubResource("SpriteFrames_rgf7s")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

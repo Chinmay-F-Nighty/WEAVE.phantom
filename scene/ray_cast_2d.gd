@@ -1,0 +1,49 @@
+@tool
+extends RayCast2D
+
+@export var cast_speed := 7000.0
+@export var max_length := 1000.0
+@export var start_offset := Vector2(6, 0)
+
+func _physics_process(delta: float) -> void:
+	target_position.x = move_toward(
+		target_position.x,
+		max_length,
+		cast_speed * delta
+	)
+	var laser_end_position := target_position
+	force_raycast_update()
+	if is_colliding():
+		laser_end_position = to_local(get_collision_point())
+		line_2d.set_point_position(1, laser_end_position)
+	#line_2d.points[1] = laser_end_position
+
+@export var is_casting := false: set = set_is_casting
+
+func set_is_casting(new_value: bool) -> void:
+	if is_casting == new_value:
+		return
+	is_casting = new_value
+	set_physics_process(is_casting)
+	
+	if not is_casting:
+		target_position.x = 0.0
+		if line_2d:
+			line_2d.set_point_position(1,start_offset)
+			
+					
+		
+@export var color := Color.WHITE: set = set_color
+@onready var line_2d: Line2D = $Line2D
+
+func set_color(new_color: Color) -> void:
+	color = new_color
+	if line_2d == null:
+		return
+	line_2d.modulate = new_color
+	
+		
+func _ready() -> void:
+	set_color(Color(2.464, 0.0, 0.149, 1.0))
+	set_is_casting(is_casting)
+	line_2d.points = [start_offset, start_offset]
