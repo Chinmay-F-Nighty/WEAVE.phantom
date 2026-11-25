@@ -5,6 +5,19 @@ var screen_size : Vector2
 var character_direction : Vector2
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
+
+
+var hp: int = 100
+
+func take_damage(amount: int) -> void:
+	print("take_damage called, hp before: ", hp)
+	hp = hp - amount
+	print("hp:" + str(hp))
+	if hp <= 0:
+		print("changing scene")
+		var err = get_tree().change_scene_to_file("res://scene/death_screen.tscn")
+		print("scene changed" , err)
+
 func _ready():
 	screen_size = get_viewport_rect().size
 	position = screen_size / 2

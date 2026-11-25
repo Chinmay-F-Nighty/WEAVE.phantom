@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://ddli06pl2etve"]
 
-[ext_resource type="Texture2D" uid="uid://dqnn7tqvmkyfd" path="res://Images/Player anim 2.png" id="1_7vrkn"]
-[ext_resource type="Script" uid="uid://cujyk13ey4es4" path="res://main_menu.gd" id="1_fu7sn"]
-[ext_resource type="FontFile" uid="uid://bmdyvprbpyqf3" path="res://PixelifySans-VariableFont_wght.ttf" id="2_fu7sn"]
+[ext_resource type="Script" uid="uid://cujyk13ey4es4" path="res://scene/main_menu.gd" id="1_2fwvj"]
+[ext_resource type="Texture2D" uid="uid://dqnn7tqvmkyfd" path="res://Images/Player anim 2.png" id="2_0iwki"]
+[ext_resource type="FontFile" uid="uid://bmdyvprbpyqf3" path="res://PixelifySans-VariableFont_wght.ttf" id="3_sepwh"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rgf7s"]
-texture = ExtResource("1_7vrkn")
+texture = ExtResource("2_0iwki")
 modulate_color = Color(0.641934, 0.641934, 0.641934, 0.96862745)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rgf7s"]
@@ -45,7 +45,7 @@ offset_left = 2.0
 offset_top = -1.0
 offset_right = 281.0
 offset_bottom = 281.0
-script = ExtResource("1_fu7sn")
+script = ExtResource("1_2fwvj")
 
 [node name="Panel" type="Panel" parent="." unique_id=1501784346]
 layout_mode = 1
@@ -71,6 +71,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Start" type="Button" parent="VBoxContainer" unique_id=800022195]
+texture_filter = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_rgf7s")
@@ -100,7 +101,7 @@ offset_bottom = -34.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_shadow_color = Color(1.5975484, 0, 0.077020146, 0.23137255)
-theme_override_fonts/font = ExtResource("2_fu7sn")
+theme_override_fonts/font = ExtResource("3_sepwh")
 theme_override_font_sizes/font_size = 60
 text = "WEAVE"
 

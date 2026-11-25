@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://dhf63ohce8yxn"]
+
+[ext_resource type="Script" uid="uid://c2t4hulshb8wa" path="res://scene/death_screen.gd" id="1_hvnne"]
+[ext_resource type="FontFile" uid="uid://bmdyvprbpyqf3" path="res://PixelifySans-VariableFont_wght.ttf" id="2_axunc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rgf7s"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dp5hg"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.22352941)
+shadow_size = 2
+shadow_offset = Vector2(2.565, 2.21)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v0yen"]
+bg_color = Color(0.49747366, 0.49747366, 0.49747366, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.22352941)
+shadow_size = 2
+shadow_offset = Vector2(2.565, 2.21)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kculf"]
+bg_color = Color(0.75819176, 0.7581918, 0.75819165, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.22352941)
+shadow_size = 2
+shadow_offset = Vector2(2.565, 2.21)
+
+[node name="Death Screen" type="Control" unique_id=396007858]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hvnne")
+
+[node name="Panel" type="Panel" parent="." unique_id=1496386494]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rgf7s")
+
+[node name="Label" type="Label" parent="." unique_id=2061784870]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -122.0
+offset_top = 14.0
+offset_right = 122.0
+offset_bottom = 64.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_axunc")
+theme_override_font_sizes/font_size = 40
+text = "You have died"
+
+[node name="Restart" type="Button" parent="." unique_id=1251238744]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_dp5hg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_v0yen")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kculf")
+text = "Back to Menu"
+
+[connection signal="pressed" from="Restart" to="." method="_on_restart_pressed"]
