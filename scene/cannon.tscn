@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b7dfhwnk6vf0l"]
 
-[ext_resource type="Script" uid="uid://b0wrs1ytudl1j" path="res://cannon.gd" id="1_lydm7"]
+[ext_resource type="Script" uid="uid://b0wrs1ytudl1j" path="res://scene/cannon.gd" id="1_lydm7"]
 [ext_resource type="Script" uid="uid://wlhxhlhycv8q" path="res://scene/ray_cast_2d.gd" id="2_p8uhr"]
 [ext_resource type="Texture2D" uid="uid://cwgkpxskd3baa" path="res://Images/New Piskel (3).png" id="2_yunfy"]
 [ext_resource type="Texture2D" uid="uid://ma5mx0fy5btb" path="res://Images/Objects lvl 1.png" id="4_p8uhr"]

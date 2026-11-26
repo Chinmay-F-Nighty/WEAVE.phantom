@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cwgkpxskd3baa" path="res://Images/New Piskel (3).png" id="1_a6m81"]
 [ext_resource type="Script" uid="uid://m0q48knxurxo" path="res://scene/map.gd" id="2_ml2p4"]
+[ext_resource type="Script" uid="uid://dvnji3jud8uls" path="res://scene/label.gd" id="3_bf23x"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ml2p4"]
 texture = ExtResource("1_a6m81")
@@ -38,4 +39,4 @@ offset_left = 101.0
 offset_top = -3.0
 offset_right = 141.0
 offset_bottom = 20.0
-text = "Score:"
+script = ExtResource("3_bf23x")
