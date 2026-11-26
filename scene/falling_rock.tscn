@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://c3lnubclndlmj"]
+
+[ext_resource type="Texture2D" uid="uid://ma5mx0fy5btb" path="res://Images/Objects lvl 1.png" id="1_lwbcb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1y3hx"]
+atlas = ExtResource("1_lwbcb")
+region = Rect2(8, 24, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jllqp"]
+atlas = ExtResource("1_lwbcb")
+region = Rect2(24, 24, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbe3c"]
+atlas = ExtResource("1_lwbcb")
+region = Rect2(40, 24, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_muipv"]
+atlas = ExtResource("1_lwbcb")
+region = Rect2(56, 24, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xal2j"]
+atlas = ExtResource("1_lwbcb")
+region = Rect2(72, 24, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dlkhd"]
+atlas = ExtResource("1_lwbcb")
+region = Rect2(88, 24, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ymm0i"]
+atlas = ExtResource("1_lwbcb")
+region = Rect2(104, 24, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a4ddp"]
+atlas = ExtResource("1_lwbcb")
+region = Rect2(120, 24, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rgf7s"]
+animations = [{
+"frames": [{
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_1y3hx")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_jllqp")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_cbe3c")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_muipv")
+}, {
+"duration": 1.3,
+"texture": SubResource("AtlasTexture_xal2j")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_dlkhd")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_ymm0i")
+}, {
+"duration": 1.35,
+"texture": SubResource("AtlasTexture_a4ddp")
+}],
+"loop": 1,
+"name": &"Falling_rock",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rgf7s"]
+
+[node name="Falling rock" type="Node2D" unique_id=966035449]
+
+[node name="Timer" type="Timer" parent="." unique_id=553960062]
+one_shot = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=671888256]
+sprite_frames = SubResource("SpriteFrames_rgf7s")
+animation = &"Falling_rock"
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=1054303977]
+scale = Vector2(0.99, 0.99)
+shape = SubResource("CircleShape2D_rgf7s")
+target_position = Vector2(0, 0)
+margin = 9.9

@@ -9,7 +9,7 @@ var timer: Timer
 const WALL_LAYER = 1
 const FLOOR_LAYER = 0
 const DIRS = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
-
+ #ALL OF THIS IS FOR THE CANNON
 func spawn_cannon() -> void:
 	
 	var valid_cells: Array[Vector2i] = []	
@@ -45,7 +45,7 @@ func _timer() -> void:
 	spawn_cannon()
 	timer.wait_time = max(timer.wait_time * 0.95, 1)
 
-func _ready() -> void:
+func cannon_spawn() -> void:
 	spawn_cannon()
 	timer = Timer.new()
 	timer.wait_time = spawn_interval
@@ -54,7 +54,7 @@ func _ready() -> void:
 	add_child(timer)
 	spawn_interval = spawn_interval - 1
 	
-	
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	print(1)
+func _ready() -> void:
+	cannon_spawn()
