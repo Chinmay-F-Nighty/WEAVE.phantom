@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c3lnubclndlmj"]
 
+[ext_resource type="Script" uid="uid://dqd0o6n5hfci3" path="res://scene/falling_rock.gd" id="1_1y3hx"]
 [ext_resource type="Texture2D" uid="uid://ma5mx0fy5btb" path="res://Images/Objects lvl 1.png" id="1_lwbcb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1y3hx"]
@@ -69,11 +70,12 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_rgf7s"]
 
 [node name="Falling rock" type="Node2D" unique_id=966035449]
+script = ExtResource("1_1y3hx")
 
 [node name="Timer" type="Timer" parent="." unique_id=553960062]
 one_shot = true
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=671888256]
+[node name="FallingRock" type="AnimatedSprite2D" parent="." unique_id=671888256]
 sprite_frames = SubResource("SpriteFrames_rgf7s")
 animation = &"Falling_rock"
 
