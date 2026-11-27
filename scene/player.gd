@@ -4,19 +4,18 @@ var speed : int
 var screen_size : Vector2
 var character_direction : Vector2
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-
+var is_dead: bool = false
 
 
 var hp: int = 100
 
 func take_damage(amount: int) -> void:
-	print("take_damage called, hp before: ", hp)
 	hp = hp - amount
-	print("hp:" + str(hp))
 	if hp <= 0:
-		print("changing scene")
-		var err = get_tree().change_scene_to_file("res://scene/death_screen.tscn")
-		print("scene changed" , err)
+		animated_sprite_2d.play("Death Anim")
+		await get_tree().create_timer(1).timeout
+		var ded = get_tree().change_scene_to_file("res://scene/death_screen.tscn")
+		
 
 func _ready():
 	screen_size = get_viewport_rect().size

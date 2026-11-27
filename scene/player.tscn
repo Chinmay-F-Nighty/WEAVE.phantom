@@ -2,9 +2,34 @@
 
 [ext_resource type="Texture2D" uid="uid://clnkr1xngm2q1" path="res://Images/Player anim.png" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://clp4g4j8rq6u" path="res://scene/player.gd" id="1_hjaqi"]
+[ext_resource type="Texture2D" uid="uid://dk1phtlmvkdq2" path="res://Images/Player anim 2 (1).png" id="2_fvtld"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hae68"]
 size = Vector2(12, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ja17"]
+atlas = ExtResource("2_fvtld")
+region = Rect2(5, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v4iqv"]
+atlas = ExtResource("2_fvtld")
+region = Rect2(19, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42h83"]
+atlas = ExtResource("2_fvtld")
+region = Rect2(33, 80, 15, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iuf2t"]
+atlas = ExtResource("2_fvtld")
+region = Rect2(47, 80, 15, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jrjdb"]
+atlas = ExtResource("2_fvtld")
+region = Rect2(61, 80, 15, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kk4ol"]
+atlas = ExtResource("2_fvtld")
+region = Rect2(75, 80, 15, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xo3ru"]
 atlas = ExtResource("1_4flbx")
@@ -73,6 +98,29 @@ region = Rect2(85, 64, 16, 16)
 [sub_resource type="SpriteFrames" id="SpriteFrames_rgf7s"]
 resource_local_to_scene = true
 animations = [{
+"frames": [{
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_4ja17")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_v4iqv")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_42h83")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_iuf2t")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_jrjdb")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_kk4ol")
+}],
+"loop": 1,
+"name": &"Death Anim",
+"speed": 4.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xo3ru")
@@ -173,4 +221,5 @@ shape = SubResource("RectangleShape2D_hae68")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1981031195]
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_rgf7s")
-animation = &"player_upright"
+animation = &"Death Anim"
+frame_progress = 0.91495055
