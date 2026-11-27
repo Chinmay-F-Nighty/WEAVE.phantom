@@ -1,8 +1,9 @@
 extends Control
-
+@export var score1 = 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	text ="Score: " + str(score)
 	pass # Replace with function body.
 
 

@@ -1,6 +1,6 @@
 extends TileMap
 #Cannon Var
-@export var spawn_interval: float = 4.0 
+@export var spawn_interval: float = 3.0 
 @export var cannon_lifetime: float = 4.0 
 @export var cannon_scene: PackedScene = preload("res://scene/cannon.tscn")
 #Cannon Var end
@@ -57,11 +57,12 @@ func cannon_spawn() -> void:
 
 	spawn_cannon()
 	timer = Timer.new()
+	spawn_interval = spawn_interval - 1
 	timer.wait_time = spawn_interval
 	timer.autostart = true
 	timer.timeout.connect(_timer)
 	add_child(timer)
-	spawn_interval = spawn_interval - 1
+	
 #CANNON STUFF END
 #BOULDER STUFF
 func spawn_boulder() -> void:	
