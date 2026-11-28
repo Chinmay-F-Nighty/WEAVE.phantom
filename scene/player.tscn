@@ -211,6 +211,8 @@ animations = [{
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=952662372]
+collision_layer = 2
+collision_mask = 5
 script = ExtResource("1_hjaqi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1737166313]
@@ -222,4 +224,4 @@ shape = SubResource("RectangleShape2D_hae68")
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_rgf7s")
 animation = &"Death Anim"
-frame_progress = 0.91495055
+frame_progress = 0.73451173

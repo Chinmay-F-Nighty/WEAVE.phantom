@@ -4,7 +4,7 @@ var speed : int
 var screen_size : Vector2
 var character_direction : Vector2
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-var is_dead: bool = false
+
 
 
 var hp: int = 100

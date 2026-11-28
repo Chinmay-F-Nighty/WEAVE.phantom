@@ -60,6 +60,7 @@ script = ExtResource("1_lydm7")
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1192425898]
 enabled = false
 target_position = Vector2(0, 0)
+collision_mask = 2
 collide_with_areas = true
 script = ExtResource("2_p8uhr")
 start_offset = Vector2(9.065, 5)
