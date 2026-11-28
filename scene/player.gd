@@ -4,17 +4,22 @@ var speed : int
 var screen_size : Vector2
 var character_direction : Vector2
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-
+var is_dead: bool = false
 
 
 var hp: int = 100
 
 func take_damage(amount: int) -> void:
+	if is_dead:
+		return
 	hp = hp - amount
 	if hp <= 0:
+		is_dead = true
+		velocity =  Vector2.ZERO
 		animated_sprite_2d.play("Death Anim")
-		await get_tree().create_timer(1).timeout
-		var ded = get_tree().change_scene_to_file("res://scene/death_screen.tscn")
+		await get_tree().create_timer(1.8).timeout
+		if is_inside_tree():
+			get_tree().change_scene_to_file("res://scene/death_screen.tscn")
 		
 
 func _ready():
@@ -24,6 +29,9 @@ func _ready():
  
 
 func _physics_process(delta: float) -> void:
+	if is_dead:
+		return
+	
 	if Input.is_action_pressed("left") or Input.is_action_pressed("right") or Input.is_action_pressed("up") or Input.is_action_pressed("down"):
 		character_direction.x = Input.get_axis("left" , "right")
 		character_direction.y = Input.get_axis("up" , "down")

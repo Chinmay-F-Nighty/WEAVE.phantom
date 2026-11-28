@@ -117,7 +117,7 @@ animations = [{
 "duration": 3.0,
 "texture": SubResource("AtlasTexture_kk4ol")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Death Anim",
 "speed": 4.0
 }, {
