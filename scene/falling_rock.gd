@@ -6,8 +6,9 @@ extends Node2D
 func _ready() -> void:
 	falling_anim.play("Falling_rock")
 	rock_hitbox.enabled = false
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(1.2).timeout
 	rock_hitbox.enabled = true
+	await get_tree().create_timer(1.0).timeout
 	queue_free()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

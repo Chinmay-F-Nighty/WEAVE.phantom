@@ -91,7 +91,7 @@ func boulder_spawn() -> void:
 	timer.autostart = true
 	timer.timeout.connect(spawn_boulder)
 	add_child(timer)
-	
+#BOULDEDR STUFF END
 
 func _process(delta: float) -> void:
 	pass

@@ -81,7 +81,6 @@ sprite_frames = SubResource("SpriteFrames_rgf7s")
 animation = &"Falling_rock"
 
 [node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=1054303977]
-scale = Vector2(0.99, 0.99)
 shape = SubResource("CircleShape2D_rgf7s")
 target_position = Vector2(0, 0)
 margin = 9.9
