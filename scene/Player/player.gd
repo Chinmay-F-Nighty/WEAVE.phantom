@@ -19,7 +19,7 @@ func take_damage(amount: int) -> void:
 		animated_sprite_2d.play("Death Anim")
 		await get_tree().create_timer(1.8).timeout
 		if is_inside_tree():
-			get_tree().change_scene_to_file("res://scene/death_screen.tscn")
+			get_tree().change_scene_to_file("res://scene/Menu/Deathscreen/death_screen.tscn")
 		
 
 func _ready():

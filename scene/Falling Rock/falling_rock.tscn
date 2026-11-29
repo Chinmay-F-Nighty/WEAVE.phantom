@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c3lnubclndlmj"]
 
-[ext_resource type="Script" uid="uid://dqd0o6n5hfci3" path="res://scene/falling_rock.gd" id="1_1y3hx"]
+[ext_resource type="Script" uid="uid://dqd0o6n5hfci3" path="res://scene/Falling Rock/falling_rock.gd" id="1_1y3hx"]
 [ext_resource type="Texture2D" uid="uid://ma5mx0fy5btb" path="res://Images/Objects lvl 1.png" id="1_lwbcb"]
-[ext_resource type="Script" uid="uid://ddbv1exi7mp6s" path="res://scene/FallingRockHitbox.gd" id="3_jllqp"]
+[ext_resource type="Script" uid="uid://ddbv1exi7mp6s" path="res://scene/Falling Rock/FallingRockHitbox.gd" id="3_jllqp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1y3hx"]
 atlas = ExtResource("1_lwbcb")

@@ -1,27 +1,28 @@
-[gd_scene format=3 uid="uid://cdvdvrdbct6ky"]
+[gd_scene format=3 uid="uid://cdkjfyh842w60"]
 
-[ext_resource type="Texture2D" uid="uid://ma5mx0fy5btb" path="res://Images/Objects lvl 1.png" id="1_wtcfe"]
+[ext_resource type="Script" uid="uid://bl74n6n1jqth8" path="res://SawPath.gd" id="1_xmjob"]
+[ext_resource type="Texture2D" uid="uid://ma5mx0fy5btb" path="res://Images/Objects lvl 1.png" id="2_l23cf"]
 
 [sub_resource type="Curve2D" id="Curve2D_wtcfe"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 2300000.2, 200000.02, -25215.75, -838423.7, 25215.75, 838423.7, 1100000.1, 1000000.06, 0, 0, 0, 0, 2300000, 1750006.3, 14475.531, 820867.1, -14475.531, -820867.1, 3500000.2, 949999.6, 0, 0, 0, 0, 2298254.5, 200001.7, 0, 0, 0, 0, 2300000.2, 200000.02)
+"points": PackedVector2Array(0, 0, 0, 0, 2298120.5, 259799.2, -25215.75, -838423.7, 25215.75, 838423.7, 1100000.1, 1000000.06, 0, 0, 0, 0, 2298120.5, 1868225.5, 75035.67, 813294.9, -75035.67, -813294.9, 3500000.5, 993329.5, 0, 0, 0, 0, 2298120.5, 259799.2)
 }
-point_count = 6
+point_count = 5
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0e48y"]
-atlas = ExtResource("1_wtcfe")
+atlas = ExtResource("2_l23cf")
 region = Rect2(8, 49, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_epypp"]
-atlas = ExtResource("1_wtcfe")
+atlas = ExtResource("2_l23cf")
 region = Rect2(24, 49, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0hol4"]
-atlas = ExtResource("1_wtcfe")
+atlas = ExtResource("2_l23cf")
 region = Rect2(40, 49, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q6r6c"]
-atlas = ExtResource("1_wtcfe")
+atlas = ExtResource("2_l23cf")
 region = Rect2(56, 49, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rgf7s"]
@@ -44,24 +45,26 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Spining Saw" type="Node2D" unique_id=2111757031]
+[node name="Spinning saw" type="Node2D" unique_id=2111757031]
 
 [node name="Path2D" type="Path2D" parent="." unique_id=1779745729]
-position = Vector2(-88.12253, -21.266125)
-scale = Vector2(8.4035e-05, 0.00011201332)
+position = Vector2(-56.558, -86.43)
+scale = Vector2(8.4035e-05, 0.00011812789)
 curve = SubResource("Curve2D_wtcfe")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=1666206102]
-position = Vector2(1975036.6, 1739783.9)
-rotation = 0.11206276
-progress = 2889649.7
+position = Vector2(2304570.5, 259413.88)
+rotation = 3.0876777
+progress = 6455981.0
+script = ExtResource("1_xmjob")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Path2D/PathFollow2D" unique_id=26997706]
 position = Vector2(3528.039, -3387.7969)
 rotation = 3.1102421
 scale = Vector2(27101.873, 18267.334)
 sprite_frames = SubResource("SpriteFrames_rgf7s")
-frame_progress = 0.82338727
+frame = 2
+frame_progress = 0.90934217
 
 [node name="ShapeCast2D" type="ShapeCast2D" parent="Path2D/PathFollow2D" unique_id=556350241]
 position = Vector2(1744.5, -56.40625)

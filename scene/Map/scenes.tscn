@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://pdfo4ncrghu5"]
 
 [ext_resource type="Texture2D" uid="uid://cwgkpxskd3baa" path="res://Images/New Piskel (3).png" id="1_a6m81"]
-[ext_resource type="Script" uid="uid://m0q48knxurxo" path="res://scene/map.gd" id="2_ml2p4"]
-[ext_resource type="Script" uid="uid://dvnji3jud8uls" path="res://scene/label.gd" id="3_bf23x"]
+[ext_resource type="Script" uid="uid://m0q48knxurxo" path="res://scene/Map/map.gd" id="2_ml2p4"]
+[ext_resource type="Script" uid="uid://dvnji3jud8uls" path="res://scene/Menu/label.gd" id="3_bf23x"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ml2p4"]
 texture = ExtResource("1_a6m81")

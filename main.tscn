@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dubxwbev6m1hw"]
 
-[ext_resource type="PackedScene" uid="uid://pdfo4ncrghu5" path="res://scene/scenes.tscn" id="1_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://c5jklw3cxeep3" path="res://scene/player.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://pdfo4ncrghu5" path="res://scene/Map/scenes.tscn" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://c5jklw3cxeep3" path="res://scene/Player/player.tscn" id="2_h2yge"]
 
 [sub_resource type="Environment" id="Environment_rgf7s"]
 background_mode = 3
@@ -15,6 +15,13 @@ glow_hdr_threshold = 0.8
 environment = SubResource("Environment_rgf7s")
 
 [node name="Worldmap" parent="." unique_id=1675340803 instance=ExtResource("1_0xm2m")]
+spawn_interval = null
+cannon_lifetime = null
+cannon_scene = null
+boulder_scene = null
+boulder_lifetime = null
+boulder_spawn_interval = null
+spinning_saw = null
 
 [node name="Player" parent="." unique_id=952662372 instance=ExtResource("2_h2yge")]
 position = Vector2(0, 1)

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dhf63ohce8yxn"]
 
-[ext_resource type="Script" uid="uid://c2t4hulshb8wa" path="res://scene/death_screen.gd" id="1_hvnne"]
+[ext_resource type="Script" uid="uid://c2t4hulshb8wa" path="res://scene/Menu/Deathscreen/death_screen.gd" id="1_hvnne"]
 [ext_resource type="FontFile" uid="uid://bmdyvprbpyqf3" path="res://PixelifySans-VariableFont_wght.ttf" id="2_axunc"]
-[ext_resource type="Script" uid="uid://jk331maockj4" path="res://scene/finalscore.gd" id="3_axunc"]
+[ext_resource type="Script" uid="uid://jk331maockj4" path="res://scene/Menu/Deathscreen/finalscore.gd" id="3_axunc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rgf7s"]
 bg_color = Color(0, 0, 0, 1)
