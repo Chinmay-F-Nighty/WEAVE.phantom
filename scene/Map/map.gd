@@ -16,10 +16,12 @@ var boulder_timer: Timer
 #SPINNING SAW var
 var saw_scene: PackedScene = load("res://scene/SpinningSaw/spinning_saw.tscn")
 @export var saw_lifetime: float = 2.0
-@export var saw_spawn_rate: float = 2.0
+@export var saw_spawn_rate: float = 6.0
+var saw_timer: Timer
+
 #TILEMAP
 @onready var tilemap: TileMap = self
-var timer: Timer
+
 	
 const WALL_LAYER = 1
 const FLOOR_LAYER = 0
@@ -118,9 +120,21 @@ func spawn_saw() -> void:
 	var saw = saw_scene.instantiate()
 	add_child(saw)	
 
+func saw_spawn() -> void:
+	
+	if saw_timer != null:
+		return
+	
+	spawn_saw()
+	saw_timer = Timer.new()
+	saw_timer.wait_time = saw_spawn_rate
+	saw_timer.autostart = true
+	saw_timer.timeout.connect(spawn_saw)
+	add_child(saw_timer)
+	
 func _process(delta: float) -> void:
 	pass
 func _ready() -> void:
 	cannon_spawn()
 	boulder_spawn()
-	spawn_saw()
+	saw_spawn()
