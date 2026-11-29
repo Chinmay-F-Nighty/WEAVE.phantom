@@ -15,7 +15,8 @@ var boulder_timer: Timer
 #Boulder Var End
 #SPINNING SAW var
 var saw_scene: PackedScene = load("res://scene/SpinningSaw/spinning_saw.tscn")
-
+@export var saw_lifetime: float = 2.0
+@export var saw_spawn_rate: float = 2.0
 #TILEMAP
 @onready var tilemap: TileMap = self
 var timer: Timer

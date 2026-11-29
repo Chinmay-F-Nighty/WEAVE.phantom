@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bl74n6n1jqth8" path="res://SawPath.gd" id="1_xmjob"]
 [ext_resource type="Texture2D" uid="uid://ma5mx0fy5btb" path="res://Images/Objects lvl 1.png" id="2_l23cf"]
+[ext_resource type="Script" uid="uid://c40754lst582w" path="res://scene/SpinningSaw/SawCollision.gd" id="3_02uoq"]
 
 [sub_resource type="Curve2D" id="Curve2D_wtcfe"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 2298120.5, 259799.2, -25215.75, -838423.7, 25215.75, 838423.7, 1100000.1, 1000000.06, 0, 0, 0, 0, 2298120.5, 1868225.5, 75035.67, 813294.9, -75035.67, -813294.9, 3500000.5, 993329.5, 0, 0, 0, 0, 2298120.5, 259799.2)
+"points": PackedVector2Array(0, 0, 0, 0, 2298120.5, 259799.2, -25215.75, -838423.7, 25215.75, 838423.7, 1100000.1, 1000000.06, 0, 0, 0, 0, 2309026, 1813550.3, -5077.1953, 668422, 5077.1953, -668422, 3391733, 994576.25, 0, 0, 0, 0, 2298120.5, 259799.2)
 }
 point_count = 5
 
@@ -41,34 +42,40 @@ animations = [{
 "texture": SubResource("AtlasTexture_q6r6c")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"spinning_saw",
 "speed": 5.0
 }]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xaitg"]
 
 [node name="Spinning saw" type="Node2D" unique_id=2111757031]
 
 [node name="Path2D" type="Path2D" parent="." unique_id=1779745729]
-position = Vector2(-56.558, -86.43)
-scale = Vector2(8.4035e-05, 0.00011812789)
+position = Vector2(-78.55696, -178.804)
+scale = Vector2(9.686994e-05, 0.00016972456)
 curve = SubResource("Curve2D_wtcfe")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=1666206102]
-position = Vector2(2304570.5, 259413.88)
-rotation = 3.0876777
-progress = 6455981.0
+position = Vector2(2298120.2, 259799.19)
+rotation = -3.0812712
+progress = 6139507.0
 script = ExtResource("1_xmjob")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Path2D/PathFollow2D" unique_id=26997706]
+[node name="Saw_anim" type="AnimatedSprite2D" parent="Path2D/PathFollow2D" unique_id=26997706]
 position = Vector2(3528.039, -3387.7969)
 rotation = 3.1102421
 scale = Vector2(27101.873, 18267.334)
 sprite_frames = SubResource("SpriteFrames_rgf7s")
-frame = 2
-frame_progress = 0.90934217
+animation = &"spinning_saw"
 
 [node name="ShapeCast2D" type="ShapeCast2D" parent="Path2D/PathFollow2D" unique_id=556350241]
 position = Vector2(1744.5, -56.40625)
 rotation = 3.1102421
-scale = Vector2(71820.445, 50000.426)
+scale = Vector2(22000, 15316.115)
+shape = SubResource("CircleShape2D_xaitg")
+target_position = Vector2(0, 0)
+max_results = 6
+collision_mask = 2
+script = ExtResource("3_02uoq")
 
 [node name="Timer" type="Timer" parent="Path2D/PathFollow2D" unique_id=1090644324]
