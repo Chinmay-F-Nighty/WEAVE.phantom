@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cdkjfyh842w60"]
 
+[ext_resource type="Script" uid="uid://chvqvslxwyhl4" path="res://scene/SpinningSaw/SAWobstacle.gd" id="1_rotan"]
 [ext_resource type="Script" uid="uid://bl74n6n1jqth8" path="res://SawPath.gd" id="1_xmjob"]
 [ext_resource type="Texture2D" uid="uid://ma5mx0fy5btb" path="res://Images/Objects lvl 1.png" id="2_l23cf"]
 [ext_resource type="Script" uid="uid://c40754lst582w" path="res://scene/SpinningSaw/SawCollision.gd" id="3_02uoq"]
@@ -49,6 +50,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_xaitg"]
 
 [node name="Spinning saw" type="Node2D" unique_id=2111757031]
+script = ExtResource("1_rotan")
 
 [node name="Path2D" type="Path2D" parent="." unique_id=1779745729]
 position = Vector2(-78.55696, -178.804)
@@ -79,3 +81,17 @@ collision_mask = 2
 script = ExtResource("3_02uoq")
 
 [node name="Timer" type="Timer" parent="Path2D/PathFollow2D" unique_id=1090644324]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=385795452]
+
+[node name="Marker2D" type="Marker2D" parent="SpawnPoints" unique_id=1057469369]
+
+[node name="Marker2D2" type="Marker2D" parent="SpawnPoints" unique_id=593331772]
+position = Vector2(161.06, 128.48)
+
+[node name="Marker2D3" type="Marker2D" parent="SpawnPoints" unique_id=2005379504]
+position = Vector2(-157, 125)
+
+[node name="Marker2D4" type="Marker2D" parent="SpawnPoints" unique_id=1568521509]
+position = Vector2(0, 362)
+rotation = 6.2831855

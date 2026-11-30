@@ -124,14 +124,14 @@ func saw_spawn() -> void:
 	
 	if saw_timer != null:
 		return
-	
+	await get_tree().create_timer(5.0).timeout
 	spawn_saw()
 	saw_timer = Timer.new()
 	saw_timer.wait_time = saw_spawn_rate
 	saw_timer.autostart = true
 	saw_timer.timeout.connect(spawn_saw)
 	add_child(saw_timer)
-	
+		
 func _process(delta: float) -> void:
 	pass
 func _ready() -> void:
