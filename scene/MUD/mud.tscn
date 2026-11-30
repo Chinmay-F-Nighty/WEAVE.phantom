@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dbubg4veonj7g"]
+
+[ext_resource type="Script" uid="uid://bp2x0i5wf5x82" path="res://scene/MUD/Mud.gd" id="1_a7w3n"]
+[ext_resource type="Texture2D" uid="uid://dodm2lq6ofijr" path="res://Images/Runnin Dude.png" id="1_cmyrt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbce8"]
+atlas = ExtResource("1_cmyrt")
+region = Rect2(80, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vp1xa"]
+atlas = ExtResource("1_cmyrt")
+region = Rect2(64, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2uedk"]
+atlas = ExtResource("1_cmyrt")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0br42"]
+atlas = ExtResource("1_cmyrt")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_83bup"]
+atlas = ExtResource("1_cmyrt")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rgf7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cbce8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vp1xa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2uedk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0br42")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_83bup")
+}],
+"loop": 0,
+"name": &"mudspread",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ua6sb"]
+
+[node name="MUD" type="Node2D" unique_id=1680852552]
+script = ExtResource("1_a7w3n")
+
+[node name="Mud" type="AnimatedSprite2D" parent="." unique_id=586117295]
+sprite_frames = SubResource("SpriteFrames_rgf7s")
+animation = &"mudspread"
+
+[node name="Mudhitbox" type="ShapeCast2D" parent="." unique_id=819007920]
+shape = SubResource("CircleShape2D_ua6sb")
+target_position = Vector2(0, 0)
+
+[node name="Timer" type="Timer" parent="." unique_id=1745183211]

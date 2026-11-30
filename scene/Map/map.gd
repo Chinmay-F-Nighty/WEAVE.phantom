@@ -18,10 +18,15 @@ var saw_scene: PackedScene = load("res://scene/SpinningSaw/spinning_saw.tscn")
 @export var saw_lifetime: float = 2.0
 @export var saw_spawn_rate: float = 6.0
 var saw_timer: Timer
+#MUD
+var mud_scene: PackedScene = preload("res://scene/MUD/mud.tscn")
+var mud_timer: Timer
+@export var mud_spawnrate: float = 3.0
+@export var mud_lifetime: float = 10.0
 
 #TILEMAP
 @onready var tilemap: TileMap = self
-
+	
 	
 const WALL_LAYER = 1
 const FLOOR_LAYER = 0
@@ -118,8 +123,7 @@ func boulder_spawn() -> void:
 #SPINNING SAW
 func spawn_saw() -> void:
 	var saw = saw_scene.instantiate()
-	add_child(saw)	
-
+	add_child(saw)
 func saw_spawn() -> void:
 	
 	if saw_timer != null:
@@ -131,10 +135,40 @@ func saw_spawn() -> void:
 	saw_timer.autostart = true
 	saw_timer.timeout.connect(spawn_saw)
 	add_child(saw_timer)
+#MUD
+func spawn_mud() -> void:
+	if mud_lifetime == null:
+		return
+	await get_tree().create_timer(0.1).timeout
+	mud_spawn()
+	mud_timer = Timer.new()
+	mud_timer.wait_time = mud_spawnrate
+	mud_timer.autostart = true
+	mud_timer.timeout.connect(mud_spawn)
+	add_child(mud_timer)
+	
+func mud_spawn()-> void:
+	
+	var valid_cells: Array[Vector2i] = []	
+	
+	for cell in get_used_cells(FLOOR_LAYER):
+		var is_wall = get_cell_source_id(WALL_LAYER,cell) != -1
+		if not is_wall:
+			valid_cells.append(cell)
+			
+	if valid_cells.is_empty():	
+		return
 		
+	var chosen_cell = valid_cells.pick_random()
+	print("cells: ", valid_cells.size(), " chosen: ", chosen_cell)
+	var mud = mud_scene.instantiate()
+	add_child(mud)	
+	mud.global_position = tilemap.to_global(tilemap.map_to_local(chosen_cell))
+	get_tree().create_timer(mud_lifetime).timeout.connect(mud.queue_free)
 func _process(delta: float) -> void:
 	pass
 func _ready() -> void:
 	cannon_spawn()
 	boulder_spawn()
 	saw_spawn()
+	spawn_mud()
