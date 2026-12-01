@@ -5,7 +5,7 @@ var screen_size : Vector2
 var character_direction : Vector2
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 var is_dead: bool = false
-
+var speed_multiplier: float = 1.0
 
 var hp: int = 100
 
@@ -21,7 +21,14 @@ func take_damage(amount: int) -> void:
 		if is_inside_tree():
 			get_tree().change_scene_to_file("res://scene/Menu/Deathscreen/death_screen.tscn")
 		
-
+func slow_down(slowed: bool) -> void:
+	if slowed == false:
+		return
+	if slowed == true:
+		speed_multiplier *= 0.3
+		await get_tree().create_timer(3).timeout
+		speed_multiplier = 1
+		
 func _ready():
 	screen_size = get_viewport_rect().size
 	position = screen_size / 2
@@ -55,7 +62,7 @@ func _physics_process(delta: float) -> void:
 			animated_sprite_2d.animation = "player_down"
 	
 			
-		velocity = character_direction * speed * delta
+		velocity = character_direction * speed * speed_multiplier * delta
 		
 	else: 
 		velocity = Vector2(0,0)

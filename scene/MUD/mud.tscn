@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bp2x0i5wf5x82" path="res://scene/MUD/Mud.gd" id="1_a7w3n"]
 [ext_resource type="Texture2D" uid="uid://dodm2lq6ofijr" path="res://Images/Runnin Dude.png" id="1_cmyrt"]
+[ext_resource type="Script" uid="uid://ckc70pkqvka0j" path="res://scene/MUD/mudhitbox.gd" id="3_levaf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cbce8"]
 atlas = ExtResource("1_cmyrt")
@@ -58,5 +59,7 @@ animation = &"mudspread"
 [node name="Mudhitbox" type="ShapeCast2D" parent="." unique_id=819007920]
 shape = SubResource("CircleShape2D_ua6sb")
 target_position = Vector2(0, 0)
+collision_mask = 2
+script = ExtResource("3_levaf")
 
 [node name="Timer" type="Timer" parent="." unique_id=1745183211]
