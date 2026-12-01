@@ -124,6 +124,7 @@ func boulder_spawn() -> void:
 func spawn_saw() -> void:
 	var saw = saw_scene.instantiate()
 	add_child(saw)
+	
 func saw_spawn() -> void:
 	
 	if saw_timer != null:
@@ -165,7 +166,7 @@ func mud_spawn()-> void:
 	add_child(mud)	
 	mud.global_position = tilemap.to_global(tilemap.map_to_local(chosen_cell))
 	get_tree().create_timer(mud_lifetime).timeout.connect(mud.queue_free)
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 func _ready() -> void:
 	cannon_spawn()

@@ -61,6 +61,7 @@ curve = SubResource("Curve2D_wtcfe")
 position = Vector2(2298120.2, 259799.19)
 rotation = -3.0812712
 progress = 6139507.0
+rotates = false
 script = ExtResource("1_xmjob")
 
 [node name="Saw_anim" type="AnimatedSprite2D" parent="Path2D/PathFollow2D" unique_id=26997706]
@@ -85,13 +86,14 @@ script = ExtResource("3_02uoq")
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=385795452]
 
 [node name="Marker2D" type="Marker2D" parent="SpawnPoints" unique_id=1057469369]
+position = Vector2(-72, -202)
 
 [node name="Marker2D2" type="Marker2D" parent="SpawnPoints" unique_id=593331772]
-position = Vector2(161.06, 128.48)
+position = Vector2(56, -41)
 
 [node name="Marker2D3" type="Marker2D" parent="SpawnPoints" unique_id=2005379504]
-position = Vector2(-157, 125)
+position = Vector2(-208, -43)
 
 [node name="Marker2D4" type="Marker2D" parent="SpawnPoints" unique_id=1568521509]
-position = Vector2(0, 362)
+position = Vector2(-77, 112)
 rotation = 6.2831855
