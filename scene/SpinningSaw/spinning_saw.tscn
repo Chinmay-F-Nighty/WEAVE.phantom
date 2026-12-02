@@ -96,4 +96,4 @@ position = Vector2(-208, -43)
 
 [node name="Marker2D4" type="Marker2D" parent="SpawnPoints" unique_id=1568521509]
 position = Vector2(-77, 112)
-rotation = 6.2831855
+rotation = 3.1415927

@@ -1,7 +1,7 @@
 extends TileMap
 #Cannon Var
-@export var spawn_interval: float = 3.0 
-@export var cannon_lifetime: float = 4.0 
+@export var spawn_interval: float = 2.5 
+@export var cannon_lifetime: float = 5.0 
 var cannon_path := "res://scene/Cannon/cannon.tscn"
 var cannon_scene: PackedScene
 var cannon_timer: Timer
@@ -85,7 +85,8 @@ func cannon_spawn() -> void:
 	
 #CANNON STUFF END
 #BOULDER STUFF
-func spawn_boulder() -> void:	
+func spawn_boulder() -> void:
+	
 	if not ResourceLoader.exists(boulder_path):
 		push_error("BOULDER FILE DOES NOT EXIST AT: " + boulder_path)
 		return
@@ -110,14 +111,19 @@ func spawn_boulder() -> void:
 	add_child(boulder)	
 	boulder.global_position = tilemap.to_global(tilemap.map_to_local(chosen_cell))
 	get_tree().create_timer(boulder_lifetime).timeout.connect(boulder.queue_free)
+
 func boulder_spawn() -> void:
-	await get_tree().create_timer(10.0).timeout
-	spawn_boulder()
+	await get_tree().create_timer(1.0).timeout
+	spawn_two_boulder()
 	boulder_timer = Timer.new()
 	boulder_timer.wait_time = boulder_spawn_interval
 	boulder_timer.autostart = true
-	boulder_timer.timeout.connect(spawn_boulder)
+	boulder_timer.timeout.connect(spawn_two_boulder)
 	add_child(boulder_timer)
+	
+func spawn_two_boulder() -> void:
+	for i in range (2):
+		spawn_boulder()
 #BOULDEDR STUFF END
 
 #SPINNING SAW
