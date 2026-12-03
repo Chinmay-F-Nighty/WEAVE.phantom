@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://6cqbt3pvb35"]
+
+[ext_resource type="Script" uid="uid://dae887k1ibg47" path="res://scene/Map/floor_2.gd" id="1_tqqob"]
+
+[node name="FLOOR2" type="Node2D" unique_id=2021384574]
+script = ExtResource("1_tqqob")
+
+[node name="Walls" type="TileMapLayer" parent="." unique_id=1775328885]
+
+[node name="Floors" type="TileMapLayer" parent="." unique_id=599665115]
+
+[node name="Label" type="Label" parent="." unique_id=280551108]
+offset_right = 40.0
+offset_bottom = 23.0

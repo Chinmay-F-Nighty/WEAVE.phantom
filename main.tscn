@@ -14,7 +14,7 @@ glow_hdr_threshold = 0.8
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=43964093]
 environment = SubResource("Environment_rgf7s")
 
-[node name="Worldmap" parent="." unique_id=1675340803 instance=ExtResource("1_0xm2m")]
+[node name="FLOOR1" parent="." unique_id=1675340803 instance=ExtResource("1_0xm2m")]
 
 [node name="Player" parent="." unique_id=952662372 instance=ExtResource("2_h2yge")]
 position = Vector2(0, 1)
