@@ -37,7 +37,7 @@ const DIRS = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 #SCORE SYSTEM
 var floor1: bool = true
 func score_sys() -> void:
-	if floor1 and GlobalVar.score >= 100:
+	if floor1 and GlobalVar.score >= 50:
 		floor1 = false
 		await get_tree().create_timer(3).timeout
 

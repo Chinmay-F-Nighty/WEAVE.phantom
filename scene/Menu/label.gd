@@ -16,7 +16,7 @@ func time_passed() -> void:
 	GlobalVar.score = GlobalVar.score + 1 	
 	text = "Score: " + str(GlobalVar.score)
 	
-	if GlobalVar.score >= 100:
+	if GlobalVar.score >= 50:
 		await get_tree().create_timer(5).timeout
 		get_tree().change_scene_to_file("res://scene/Cutscenes/cutscene_fl_2.tscn")
 	

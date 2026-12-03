@@ -30,7 +30,7 @@ func slow_down(slowed: bool) -> void:
 		speed_multiplier = 1
 		
 func _process(_delta: float) -> void:
-	if not at_center and GlobalVar.score > 100:
+	if not at_center and GlobalVar.score > 50:
 		at_center = true
 		await get_tree().create_timer(1).timeout
 		
