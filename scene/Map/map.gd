@@ -1,7 +1,8 @@
 extends TileMap
+
 #Cannon Var
 @export var spawn_interval: float = 2.5 
-@export var cannon_lifetime: float = 5.0 
+@export var cannon_lifetime: float = 4.0 
 var cannon_path := "res://scene/Cannon/cannon.tscn"
 var cannon_scene: PackedScene
 var cannon_timer: Timer
@@ -32,7 +33,14 @@ const WALL_LAYER = 1
 const FLOOR_LAYER = 0
 const DIRS = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 
-#TILEMAP
+#TILEMAPEND
+#SCORE SYSTEM
+var floor1: bool = true
+func score_sys() -> void:
+	if floor1 and GlobalVar.score >= 100:
+		floor1 = false
+		await get_tree().create_timer(3).timeout
+
 
 func spawn_cannon() -> void:
 	if not ResourceLoader.exists(cannon_path):
@@ -43,7 +51,8 @@ func spawn_cannon() -> void:
 	if cannon_scene == null:
 		push_error("FILE EXISTS BUT FAILED TO LOAD (Broken dependency inside cannon.tscn)")
 		return
-
+	if not floor1:
+		return
 	var valid_cells: Array[Vector2i] = []	
 	
 	for cell in get_used_cells(FLOOR_LAYER):
@@ -95,6 +104,8 @@ func spawn_boulder() -> void:
 	if boulder_scene == null:
 		push_error("BOULDER FILE EXISTS BUT FAILED TO LOAD (Check falling_rock.tscn for broken sprites/scripts)")
 		return
+	if not floor1:
+		return
 	var valid_cells: Array[Vector2i] = []	
 	
 	for cell in get_used_cells(FLOOR_LAYER):
@@ -113,7 +124,7 @@ func spawn_boulder() -> void:
 	get_tree().create_timer(boulder_lifetime).timeout.connect(boulder.queue_free)
 
 func boulder_spawn() -> void:
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(10.0).timeout
 	spawn_two_boulder()
 	boulder_timer = Timer.new()
 	boulder_timer.wait_time = boulder_spawn_interval
@@ -128,6 +139,8 @@ func spawn_two_boulder() -> void:
 
 #SPINNING SAW
 func spawn_saw() -> void:
+	if not floor1:
+		return
 	var saw = saw_scene.instantiate()
 	add_child(saw)
 	
@@ -155,7 +168,8 @@ func spawn_mud() -> void:
 	add_child(mud_timer)
 	
 func mud_spawn()-> void:
-	
+	if not floor1:
+		return
 	var valid_cells: Array[Vector2i] = []	
 	
 	for cell in get_used_cells(FLOOR_LAYER):
@@ -173,9 +187,11 @@ func mud_spawn()-> void:
 	mud.global_position = tilemap.to_global(tilemap.map_to_local(chosen_cell))
 	get_tree().create_timer(mud_lifetime).timeout.connect(mud.queue_free)
 func _process(_delta: float) -> void:
-	pass
+	score_sys()
+	
 func _ready() -> void:
-	cannon_spawn()
-	boulder_spawn()
-	saw_spawn()
-	spawn_mud()
+	if floor1:
+		cannon_spawn()
+		boulder_spawn()
+		saw_spawn()
+		spawn_mud()

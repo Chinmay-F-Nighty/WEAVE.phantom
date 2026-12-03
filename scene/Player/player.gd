@@ -6,7 +6,7 @@ var character_direction : Vector2
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 var is_dead: bool = false
 var speed_multiplier: float = 1.0
-
+var at_center:bool = false
 var hp: int = 100
 
 func take_damage(amount: int) -> void:
@@ -29,6 +29,13 @@ func slow_down(slowed: bool) -> void:
 		await get_tree().create_timer(3).timeout
 		speed_multiplier = 1
 		
+func _process(_delta: float) -> void:
+	if not at_center and GlobalVar.score > 100:
+		at_center = true
+		await get_tree().create_timer(1).timeout
+		
+		var screen_center = get_viewport_rect().size / 2
+		global_position = screen_center
 func _ready():
 	screen_size = get_viewport_rect().size
 	position = screen_size / 2
