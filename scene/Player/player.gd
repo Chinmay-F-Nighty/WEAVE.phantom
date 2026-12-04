@@ -39,7 +39,7 @@ func _process(_delta: float) -> void:
 func _ready():
 	screen_size = get_viewport_rect().size
 	position = screen_size / 2
-	speed = 11150
+	speed = 10150
  
 
 func _physics_process(delta: float) -> void:

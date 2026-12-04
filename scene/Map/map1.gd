@@ -39,9 +39,10 @@ var floor1: bool = true
 func score_sys() -> void:
 	if floor1 and GlobalVar.score >= 50:
 		floor1 = false
-		await get_tree().create_timer(3).timeout
-
-
+		await get_tree().create_timer(4).timeout
+		cannon_lifetime = 0
+		boulder_lifetime = 0
+		saw_lifetime = 0
 func spawn_cannon() -> void:
 	if not ResourceLoader.exists(cannon_path):
 		push_error("FILE DOES NOT EXIST AT: " + cannon_path)
