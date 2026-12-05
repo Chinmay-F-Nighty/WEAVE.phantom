@@ -8,6 +8,12 @@ var lava_path := "res://scene/LAVAFL2/llllava.tscn"
 var lava_scene: PackedScene = load(lava_path)
 var lava_timer: Timer
 
+@export var dude_interval: float = 1
+@export var dude_lifetime: float = 1
+var running_dude_path := "res://scene/runnin_dude.tscn"
+var running_dude: PackedScene = load(running_dude_path)
+var dude_timer: Timer
+
 var floor1: bool = true
 
 
@@ -37,11 +43,32 @@ func spawn_lava():
 	lava_timer.autostart = true
 	lava_timer.timeout.connect(lava_spawn)
 	add_child(lava_timer)
+
+func dude_spawn():
+	if not floor2:
+		return
+	var valid_cells: Array[Vector2i] = floor2.get_used_cells()	
+	if valid_cells.is_empty():
+		return
+	var dude_spawn: Vector2i = valid_cells.pick_random()
+	var Rdude = running_dude.instantiate()
+	add_child(Rdude)
+	Rdude.global_position = floor2.to_global(floor2.map_to_local(dude_spawn))
+	get_tree().create_timer(dude_interval).timeout.connect(Rdude.queue_free)
 	
+func spawn_dude():
+	await get_tree().create_timer(2).timeout
+	dude_spawn()
+	dude_timer = Timer.new()
+	dude_timer.wait_time = lava_interval
+	dude_timer.autostart = true
+	dude_timer.timeout.connect(dude_spawn)
+	add_child(dude_timer)
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	spawn_lava()
-
+	spawn_dude()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass

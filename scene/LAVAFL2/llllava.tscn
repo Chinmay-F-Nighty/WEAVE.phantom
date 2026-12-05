@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cvdc21tt8rqg7" path="res://Images/Floor 2_.png" id="1_16gtf"]
 [ext_resource type="Script" uid="uid://c0ddvtbw231lg" path="res://scene/LAVAFL2/llllava.gd" id="1_xssi4"]
+[ext_resource type="Script" uid="uid://dgsxs5hjuna2l" path="res://scene/LAVAFL2/lavahitbox.gd" id="3_pepme"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_16gtf"]
 atlas = ExtResource("1_16gtf")
@@ -114,7 +115,7 @@ script = ExtResource("1_xssi4")
 scale = Vector2(1.1428572, 1.1428572)
 sprite_frames = SubResource("SpriteFrames_rgf7s")
 animation = &"lavapour"
-frame_progress = 0.61849076
+frame_progress = 0.07705313
 
 [node name="Timer" type="Timer" parent="." unique_id=969572400]
 
@@ -123,3 +124,5 @@ scale = Vector2(0.79, 0.79)
 shape = SubResource("RectangleShape2D_xssi4")
 target_position = Vector2(0, 0)
 margin = 1.16
+collision_mask = 2
+script = ExtResource("3_pepme")

@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://dyxepdxpl00mr"]
+
+[ext_resource type="Script" uid="uid://cxeln2q3moroi" path="res://scene/runnin_dude.gd" id="1_kvioy"]
+[ext_resource type="Texture2D" uid="uid://dodm2lq6ofijr" path="res://Images/Runnin Dude.png" id="2_8aqpf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1lnar"]
+atlas = ExtResource("2_8aqpf")
+region = Rect2(16, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1xneb"]
+atlas = ExtResource("2_8aqpf")
+region = Rect2(16, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ou1dt"]
+atlas = ExtResource("2_8aqpf")
+region = Rect2(16, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1l6vv"]
+atlas = ExtResource("2_8aqpf")
+region = Rect2(48, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4hqm6"]
+atlas = ExtResource("2_8aqpf")
+region = Rect2(48, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7c3sm"]
+atlas = ExtResource("2_8aqpf")
+region = Rect2(48, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_253ow"]
+atlas = ExtResource("2_8aqpf")
+region = Rect2(80, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_abjhd"]
+atlas = ExtResource("2_8aqpf")
+region = Rect2(80, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ql6cq"]
+atlas = ExtResource("2_8aqpf")
+region = Rect2(80, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lcr4t"]
+atlas = ExtResource("2_8aqpf")
+region = Rect2(112, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g08xt"]
+atlas = ExtResource("2_8aqpf")
+region = Rect2(112, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_62tji"]
+atlas = ExtResource("2_8aqpf")
+region = Rect2(112, 96, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ycwyy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1lnar")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1xneb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ou1dt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1l6vv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4hqm6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7c3sm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_253ow")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_abjhd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ql6cq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lcr4t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g08xt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_62tji")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[node name="RunninDude" type="Node2D" unique_id=696727076]
+script = ExtResource("1_kvioy")
+
+[node name="Runing_dude_anim" type="AnimatedSprite2D" parent="." unique_id=434772943]
+sprite_frames = SubResource("SpriteFrames_ycwyy")
+frame = 5
+frame_progress = 0.2694452
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=1632319196]

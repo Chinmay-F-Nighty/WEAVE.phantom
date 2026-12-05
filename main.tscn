@@ -9,7 +9,7 @@ glow_enabled = true
 glow_intensity = 1.99
 glow_hdr_threshold = 0.8
 
-[node name="Main" type="Node" unique_id=1410332414]
+[node name="Floor1" type="Node" unique_id=1410332414]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=43964093]
 environment = SubResource("Environment_rgf7s")
