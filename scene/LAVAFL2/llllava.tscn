@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cqqqmpuk5suo8"]
 
 [ext_resource type="Texture2D" uid="uid://cvdc21tt8rqg7" path="res://Images/Floor 2_.png" id="1_16gtf"]
+[ext_resource type="Script" uid="uid://c0ddvtbw231lg" path="res://scene/LAVAFL2/llllava.gd" id="1_xssi4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_16gtf"]
 atlas = ExtResource("1_16gtf")
@@ -100,21 +101,25 @@ animations = [{
 "texture": SubResource("AtlasTexture_6pork")
 }],
 "loop": 1,
-"name": &"default",
-"speed": 5.0
+"name": &"lavapour",
+"speed": 4.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lfjb8"]
-size = Vector2(16, 16)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xssi4"]
 
 [node name="LLLLAVA" type="Node2D" unique_id=646447894]
+script = ExtResource("1_xssi4")
 
 [node name="Lava" type="AnimatedSprite2D" parent="." unique_id=1704064746]
 scale = Vector2(1.1428572, 1.1428572)
 sprite_frames = SubResource("SpriteFrames_rgf7s")
-frame_progress = 0.7029802
+animation = &"lavapour"
+frame_progress = 0.61849076
 
 [node name="Timer" type="Timer" parent="." unique_id=969572400]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1003595519]
-shape = SubResource("RectangleShape2D_lfjb8")
+[node name="Lavahitbox" type="ShapeCast2D" parent="." unique_id=178020136]
+scale = Vector2(0.79, 0.79)
+shape = SubResource("RectangleShape2D_xssi4")
+target_position = Vector2(0, 0)
+margin = 1.16

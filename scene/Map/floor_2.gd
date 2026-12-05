@@ -5,7 +5,7 @@ extends Node2D
 @export var lava_interval: float = 2.5 
 @export var lava_lifetime: float = 4.0 
 var lava_path := "res://scene/LAVAFL2/llllava.tscn"
-var lava_scene: PackedScene
+var lava_scene: PackedScene = load(lava_path)
 var lava_timer: Timer
 
 var floor1: bool = true
@@ -17,12 +17,30 @@ func lava_spawn():
 	var valid_cells: Array[Vector2i] = floor2.get_used_cells()	
 	if valid_cells.is_empty():
 		return
+	var center_cell: Vector2i = valid_cells.pick_random()
 		
+	#3x3 Grid Loop
+	for x_offset in range(-1,2):
+		for y_offset in range(-1,2):
+			var offsetted_cell: Vector2i = center_cell + Vector2i(x_offset,y_offset)
+			
+			if offsetted_cell in valid_cells:
+				var lava = lava_scene.instantiate()
+				add_child(lava)	
+				lava.global_position = floor2.to_global(floor2.map_to_local(offsetted_cell))
+				get_tree().create_timer(lava_lifetime).timeout.connect(lava.queue_free)
+func spawn_lava():
+	await get_tree().create_timer(2).timeout
+	lava_spawn()
+	lava_timer = Timer.new()
+	lava_timer.wait_time = lava_interval
+	lava_timer.autostart = true
+	lava_timer.timeout.connect(lava_spawn)
+	add_child(lava_timer)
 	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-
+	spawn_lava()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
