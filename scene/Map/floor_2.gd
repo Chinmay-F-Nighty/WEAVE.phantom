@@ -8,9 +8,9 @@ var lava_path := "res://scene/LAVAFL2/llllava.tscn"
 var lava_scene: PackedScene = load(lava_path)
 var lava_timer: Timer
 
-@export var dude_interval: float = 1
-@export var dude_lifetime: float = 1
-var running_dude_path := "res://scene/runnin_dude.tscn"
+@export var dude_interval: float = 3
+@export var dude_lifetime: float = 20
+var running_dude_path := "res://scene/RunninDude/runnin_dude.tscn"
 var running_dude: PackedScene = load(running_dude_path)
 var dude_timer: Timer
 
@@ -47,20 +47,21 @@ func spawn_lava():
 func dude_spawn():
 	if not floor2:
 		return
-	var valid_cells: Array[Vector2i] = floor2.get_used_cells()	
+	var valid_cells: Array[Vector2i] = wall2.get_used_cells()	
 	if valid_cells.is_empty():
 		return
-	var dude_spawn: Vector2i = valid_cells.pick_random()
+	var dudes_spawn: Vector2i = valid_cells.pick_random()
 	var Rdude = running_dude.instantiate()
 	add_child(Rdude)
-	Rdude.global_position = floor2.to_global(floor2.map_to_local(dude_spawn))
-	get_tree().create_timer(dude_interval).timeout.connect(Rdude.queue_free)
+	Rdude.global_position = floor2.to_global(wall2.map_to_local(dudes_spawn))
+	get_tree().create_timer(dude_lifetime).timeout.connect(Rdude.queue_free)
+	
 	
 func spawn_dude():
 	await get_tree().create_timer(2).timeout
 	dude_spawn()
 	dude_timer = Timer.new()
-	dude_timer.wait_time = lava_interval
+	dude_timer.wait_time = dude_interval
 	dude_timer.autostart = true
 	dude_timer.timeout.connect(dude_spawn)
 	add_child(dude_timer)

@@ -11,9 +11,10 @@ glow_hdr_threshold = 0.8
 
 [node name="Floor2" type="Node" unique_id=1359205829]
 
-[node name="FLOOR2" parent="." unique_id=2021384574 instance=ExtResource("1_p87uc")]
+[node name="Player" parent="." unique_id=952662372 groups=["Player"] instance=ExtResource("2_xyr18")]
+z_index = 1
 
-[node name="Player" parent="." unique_id=952662372 instance=ExtResource("2_xyr18")]
+[node name="FLOOR2" parent="." unique_id=2021384574 instance=ExtResource("1_p87uc")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=311189915]
 environment = SubResource("Environment_gimso")
