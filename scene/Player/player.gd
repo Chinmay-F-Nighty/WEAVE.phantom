@@ -17,6 +17,11 @@ func take_damage(amount: int) -> void:
 		is_dead = true
 		velocity =  Vector2.ZERO
 		animated_sprite_2d.play("Death Anim")
+		var mat := animated_sprite_2d.material as ShaderMaterial
+		if mat:
+			mat.set_shader_parameter("dissolve_amount", 0.0)
+			var tween := create_tween()
+			tween.tween_property(mat,"shader_parameter/dissolve_amount", 1.0,2.3)
 		await get_tree().create_timer(1.8).timeout
 		if is_inside_tree():
 			get_tree().change_scene_to_file("res://scene/Menu/Deathscreen/death_screen.tscn")

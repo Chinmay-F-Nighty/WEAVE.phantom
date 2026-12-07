@@ -3,9 +3,25 @@
 [ext_resource type="Texture2D" uid="uid://clnkr1xngm2q1" path="res://Images/Player anim.png" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://clp4g4j8rq6u" path="res://scene/Player/player.gd" id="1_hjaqi"]
 [ext_resource type="Texture2D" uid="uid://dk1phtlmvkdq2" path="res://Images/Player anim 2 (1).png" id="2_fvtld"]
+[ext_resource type="Shader" uid="uid://bc0aaqq6vn4pt" path="res://scene/Player/dissolve.gdshader" id="2_wbm5k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hae68"]
 size = Vector2(12, 8)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dpmh7"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fra3v"]
+width = 500
+height = 500
+noise = SubResource("FastNoiseLite_dpmh7")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e6aum"]
+shader = ExtResource("2_wbm5k")
+shader_parameter/dissolve_amount = 0.0950000045125
+shader_parameter/dissolve = SubResource("NoiseTexture2D_fra3v")
+shader_parameter/dissolve_color = Color(1, 1, 1, 1)
+shader_parameter/dissolve_color2 = Color(1, 0.30588236, 0, 1)
+shader_parameter/edge_width = 0.015
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4ja17"]
 atlas = ExtResource("2_fvtld")
@@ -221,6 +237,8 @@ scale = Vector2(2, 2)
 shape = SubResource("RectangleShape2D_hae68")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1981031195]
+material = SubResource("ShaderMaterial_e6aum")
+position = Vector2(1, 0)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_rgf7s")
 animation = &"Death Anim"
