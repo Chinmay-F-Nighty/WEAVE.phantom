@@ -17,7 +17,6 @@ func directionofplayer(delta: float) -> void:
 		print("ERROR NO PLAUYER") 
 		return
 	
-	print("player found ", player.global_position,)
 	look_at(player.global_position)
 	var direction = global_position.direction_to(player.global_position)
 	global_position += direction * TILESIZE * delta

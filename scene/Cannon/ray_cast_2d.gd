@@ -26,7 +26,7 @@ func _physics_process(delta: float) -> void:
 			
 	if is_colliding():
 		laser_end_position = to_local(get_collision_point())
-	laser_end_position += end_offset
+		laser_end_position += end_offset
 	if line_2d:
 		line_2d.set_point_position(1, laser_end_position)
 	

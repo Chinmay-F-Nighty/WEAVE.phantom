@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://b2xcvkp4al13e"]
+
+[ext_resource type="Texture2D" uid="uid://c1ojkppo85y75" path="res://Images/New Piskel.png" id="1_gkigs"]
+[ext_resource type="Script" uid="uid://khv2rqpaarlc" path="res://scene/OBELISKfl2/Laser1.gd" id="2_7u0vv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7u0vv"]
+atlas = ExtResource("1_gkigs")
+region = Rect2(17, 10, 32, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2naba"]
+atlas = ExtResource("1_gkigs")
+region = Rect2(49, 10, 32, 43)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_malpd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7u0vv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2naba")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[node name="OBELISK" type="Node2D" unique_id=145247168]
+position = Vector2(1.895, -4.2)
+
+[node name="Obelisk" type="AnimatedSprite2D" parent="." unique_id=274599406]
+sprite_frames = SubResource("SpriteFrames_malpd")
+frame_progress = 0.3084818
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=213961971]
+
+[node name="Laser1" type="RayCast2D" parent="." unique_id=2081924590]
+script = ExtResource("2_7u0vv")
+
+[node name="Line2D" type="Line2D" parent="Laser1" unique_id=646124056]
+points = PackedVector2Array(0, 0)
+
+[node name="Laser2" type="RayCast2D" parent="." unique_id=691064889]
+rotation = 3.1415927
+
+[node name="Line2D" type="Line2D" parent="Laser2" unique_id=457499187]
+points = PackedVector2Array(0, 0)
+
+[node name="Timer" type="Timer" parent="." unique_id=491263362]

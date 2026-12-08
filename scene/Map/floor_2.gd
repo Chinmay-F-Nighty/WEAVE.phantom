@@ -14,7 +14,24 @@ var running_dude_path := "res://scene/RunninDude/runnin_dude.tscn"
 var running_dude: PackedScene = load(running_dude_path)
 var dude_timer: Timer
 
-var floor1: bool = true
+@export var obelisk_interval: float = 1
+@export var obelisk_lifetime: float = 20
+var obelisk_path:= "res://scene/OBELISKfl2/obelisk.tscn"
+var obelisk_scene: PackedScene = load(obelisk_path)
+var obelisk_timer : Timer
+
+
+var floor1: bool = false
+
+func obelisk_spawn():
+	if not floor2:
+		return
+	var obelisk = obelisk_scene.instantiate()
+	var screen_center = get_viewport().get_visible_rect().size / 2.0
+	obelisk.position = screen_center
+	add_child(obelisk)
+	
+
 
 
 func lava_spawn():
@@ -70,6 +87,7 @@ func spawn_dude():
 func _ready() -> void:
 	spawn_lava()
 	spawn_dude()
+	obelisk_spawn()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
