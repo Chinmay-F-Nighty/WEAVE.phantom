@@ -22,7 +22,9 @@ func take_damage(amount: int) -> void:
 			mat.set_shader_parameter("dissolve_amount", 0.0)
 			var tween := create_tween()
 			tween.tween_property(mat,"shader_parameter/dissolve_amount", 1.0,2.3)
+			
 		await get_tree().create_timer(1.8).timeout
+		mat.set_shader_parameter("dissolve_amount", 0.0)
 		if is_inside_tree():
 			get_tree().change_scene_to_file("res://scene/Menu/Deathscreen/death_screen.tscn")
 		

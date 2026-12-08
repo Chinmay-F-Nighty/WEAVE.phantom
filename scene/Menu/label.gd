@@ -10,7 +10,6 @@ func score_time() -> void:
 		timer.wait_time = 1.0
 		timer.autostart = true
 		timer.timeout.connect(time_passed.bind(timer))
-		timer.timeout.connect(time_passed)
 		add_child(timer)
 		
 func time_passed(timer: Timer) -> void:
@@ -19,11 +18,11 @@ func time_passed(timer: Timer) -> void:
 	GlobalVar.score = GlobalVar.score + 1 	
 	text = "Score: " + str(GlobalVar.score)
 	
-	if GlobalVar.score >= 10:
+	if GlobalVar.score >= 50:
 		is_changing_scene = true
 		timer.stop()
 
-		await get_tree().create_timer(5).timeout
+		await get_tree().create_timer(0.3).timeout
 		get_tree().change_scene_to_file("res://scene/Cutscenes/cutscene_fl_2.tscn")
 	
 func _ready() -> void:
