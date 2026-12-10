@@ -30,12 +30,24 @@ var void_timer : Timer
 var floor1: bool = false
 
 func void_spawn():
+	if void_timer == null:
+		await get_tree().create_timer(1).timeout
+		void_timer = Timer.new()
+		void_timer.wait_time = void_interval
+		void_timer.autostart = true
+		void_timer.timeout.connect(void_spawn)
+		add_child(void_timer)
+	
 	if not floor2:
 		return
 	var valid_cells: Array[Vector2i] = floor2.get_used_cells()
 	if valid_cells.is_empty():
 		return
 	var choosen_cell: Vector2i = valid_cells.pick_random()
+	var voidhole = void_scene.instantiate()
+	add_child(voidhole)
+	voidhole.global_position = floor2.to_global(wall2.map_to_local(choosen_cell))
+	get_tree().create_timer(void_lifetime).timeout.connect(voidhole.queue_free)	
 	
 
 func obelisk_spawn():
@@ -107,6 +119,7 @@ func _ready() -> void:
 	spawn_lava()
 	spawn_dude()
 	obelisk_spawn()
+	void_spawn()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass

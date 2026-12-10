@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://chp75uhj76165"]
 
 [ext_resource type="Texture2D" uid="uid://c7ts88vcch2ya" path="res://Images/VOID.png" id="1_anvsd"]
+[ext_resource type="Script" uid="uid://df6rm2ml7ws60" path="res://scene/Void.gd" id="1_mxxce"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mxxce"]
 atlas = ExtResource("1_anvsd")
@@ -34,19 +35,28 @@ animations = [{
 "texture": SubResource("AtlasTexture_yjp3w")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"pull",
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_rgf7s"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_hae68"]
+radius = 53.15073
 
-[node name="Void" type="Node2D" unique_id=199917248]
+[node name="Void" type="Area2D" unique_id=582630014]
+collision_mask = 2
+gravity_space_override = 2
+gravity_point = true
+gravity_point_unit_distance = 50.729
+script = ExtResource("1_mxxce")
+pull_stregnth = 85.0
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1625028344]
+[node name="Void" type="AnimatedSprite2D" parent="." unique_id=1625028344]
 sprite_frames = SubResource("SpriteFrames_rgf7s")
-frame_progress = 0.15425792
+animation = &"pull"
+frame_progress = 0.7116301
 
-[node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=1427877847]
-scale = Vector2(2.875, 2.875)
-shape = SubResource("CircleShape2D_rgf7s")
-target_position = Vector2(0, 0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2024213512]
+shape = SubResource("CircleShape2D_hae68")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
