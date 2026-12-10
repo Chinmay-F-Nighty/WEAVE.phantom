@@ -28,7 +28,14 @@ var void_timer : Timer
 
 
 var floor1: bool = false
-
+var Floor2: bool = true
+func score_sys() -> void:
+	if Floor2 and GlobalVar.score >= 50:
+		Floor2 = false
+		await get_tree().create_timer(4).timeout
+		void_lifetime = 0
+		lava_lifetime = 0
+		obelisk_lifetime = 0
 func void_spawn():
 	if void_timer == null:
 		await get_tree().create_timer(1).timeout
