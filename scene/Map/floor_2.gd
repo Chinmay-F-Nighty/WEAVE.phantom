@@ -20,8 +20,23 @@ var obelisk_path:= "res://scene/OBELISKfl2/obelisk.tscn"
 var obelisk_scene: PackedScene = load(obelisk_path)
 var obelisk_timer : Timer
 
+@export var void_interval: float = 5
+@export var void_lifetime: float = 10
+var void_path := "res://scene/void.tscn"
+var void_scene: PackedScene = load(void_path)
+var void_timer : Timer
+
 
 var floor1: bool = false
+
+func void_spawn():
+	if not floor2:
+		return
+	var valid_cells: Array[Vector2i] = floor2.get_used_cells()
+	if valid_cells.is_empty():
+		return
+	var choosen_cell: Vector2i = valid_cells.pick_random()
+	
 
 func obelisk_spawn():
 
@@ -39,8 +54,6 @@ func obelisk_spawn():
 	var screen_center = get_viewport().get_visible_rect().size / 2.0
 	obelisk.position = screen_center
 	add_child(obelisk)
-
-
 
 func lava_spawn():
 	if not floor2:
@@ -79,9 +92,7 @@ func dude_spawn():
 	var Rdude = running_dude.instantiate()
 	add_child(Rdude)
 	Rdude.global_position = floor2.to_global(wall2.map_to_local(dudes_spawn))
-	get_tree().create_timer(dude_lifetime).timeout.connect(Rdude.queue_free)
-	
-	
+	get_tree().create_timer(dude_lifetime).timeout.connect(Rdude.queue_free)	
 func spawn_dude():
 	await get_tree().create_timer(2).timeout
 	dude_spawn()

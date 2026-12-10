@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://chp75uhj76165"]
+
+[ext_resource type="Texture2D" uid="uid://c7ts88vcch2ya" path="res://Images/VOID.png" id="1_anvsd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mxxce"]
+atlas = ExtResource("1_anvsd")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_opmge"]
+atlas = ExtResource("1_anvsd")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fpmjm"]
+atlas = ExtResource("1_anvsd")
+region = Rect2(80, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yjp3w"]
+atlas = ExtResource("1_anvsd")
+region = Rect2(112, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rgf7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mxxce")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_opmge")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fpmjm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yjp3w")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rgf7s"]
+
+[node name="Void" type="Node2D" unique_id=199917248]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1625028344]
+sprite_frames = SubResource("SpriteFrames_rgf7s")
+frame_progress = 0.15425792
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=1427877847]
+scale = Vector2(2.875, 2.875)
+shape = SubResource("CircleShape2D_rgf7s")
+target_position = Vector2(0, 0)
