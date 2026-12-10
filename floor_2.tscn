@@ -6,8 +6,7 @@
 [sub_resource type="Environment" id="Environment_gimso"]
 background_mode = 3
 glow_enabled = true
-glow_intensity = 0.8
-glow_hdr_threshold = 0.8
+glow_intensity = 2.82
 
 [node name="Floor2" type="Node" unique_id=1359205829]
 

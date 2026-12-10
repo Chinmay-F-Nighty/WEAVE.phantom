@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c1ojkppo85y75" path="res://Images/New Piskel.png" id="1_gkigs"]
 [ext_resource type="Script" uid="uid://khv2rqpaarlc" path="res://scene/OBELISKfl2/Laser1.gd" id="2_7u0vv"]
+[ext_resource type="Script" uid="uid://ckt6128pu0v7j" path="res://scene/OBELISKfl2/laser_2.gd" id="3_2naba"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7u0vv"]
 atlas = ExtResource("1_gkigs")
@@ -36,6 +37,17 @@ height = 100
 fill_from = Vector2(0, 1)
 fill_to = Vector2(0, 0)
 
+[sub_resource type="Gradient" id="Gradient_2naba"]
+offsets = PackedFloat32Array(0, 0.3961039, 0.52597404, 1)
+colors = PackedColorArray(1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8w00p"]
+gradient = SubResource("Gradient_2naba")
+width = 100
+height = 100
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
+
 [node name="OBELISK" type="Node2D" unique_id=145247168]
 position = Vector2(1.895, -4.2)
 
@@ -60,8 +72,16 @@ end_cap_mode = 2
 
 [node name="Laser2" type="RayCast2D" parent="." unique_id=691064889]
 rotation = 3.1415927
+collision_mask = 3
+script = ExtResource("3_2naba")
 
 [node name="Line2D" type="Line2D" parent="Laser2" unique_id=457499187]
 points = PackedVector2Array(0, 0)
+width = 8.0
+texture = SubResource("GradientTexture2D_8w00p")
+texture_mode = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
 
 [node name="Timer" type="Timer" parent="." unique_id=491263362]

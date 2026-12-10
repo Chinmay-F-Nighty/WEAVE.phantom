@@ -1,9 +1,9 @@
 extends RayCast2D
-@export var cast_speed := 7000.0
+@export var cast_speed := 700.0
 @export var max_length := 1000.0
 @export var rotation_speed: = 0.25
 @export var start_offset := Vector2(15, 0)
-@export var end_offset := Vector2(6, 5)
+@export var end_offset := Vector2(0, 0)
 @onready var line_1: Line2D = $Line2D
 @export var is_casting := true: set = set_is_casting
 var can_dmg: bool = true

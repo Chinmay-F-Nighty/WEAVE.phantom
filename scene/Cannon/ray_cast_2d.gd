@@ -58,7 +58,6 @@ func set_color(new_color: Color) -> void:
 	
 		
 func _ready() -> void:
-	set_color(Color(2.584, 0.0, 0.159, 1.0))
 	line_2d.points = [start_offset, start_offset]
 	set_is_casting(is_casting)
 	

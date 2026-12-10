@@ -14,7 +14,7 @@ var running_dude_path := "res://scene/RunninDude/runnin_dude.tscn"
 var running_dude: PackedScene = load(running_dude_path)
 var dude_timer: Timer
 
-@export var obelisk_interval: float = 1
+@export var obelisk_interval: float = 10
 @export var obelisk_lifetime: float = 20
 var obelisk_path:= "res://scene/OBELISKfl2/obelisk.tscn"
 var obelisk_scene: PackedScene = load(obelisk_path)
@@ -24,13 +24,21 @@ var obelisk_timer : Timer
 var floor1: bool = false
 
 func obelisk_spawn():
+
+	if obelisk_timer == null:
+		await get_tree().create_timer(10).timeout
+		obelisk_timer = Timer.new()
+		obelisk_timer.wait_time = obelisk_interval
+		obelisk_timer.autostart = true
+		obelisk_timer.timeout.connect(obelisk_spawn)
+		add_child(obelisk_timer)
+		
 	if not floor2:
 		return
 	var obelisk = obelisk_scene.instantiate()
 	var screen_center = get_viewport().get_visible_rect().size / 2.0
 	obelisk.position = screen_center
 	add_child(obelisk)
-	
 
 
 
