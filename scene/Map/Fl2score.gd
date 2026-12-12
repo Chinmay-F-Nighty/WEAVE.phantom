@@ -21,7 +21,7 @@ func time_passed(timer:Timer) -> void:
 		timer.stop()
 		
 		await get_tree().create_timer(0.3).timeout
-		
+		get_tree().change_scene_to_file("res://scene/Cutscenes/cutscene_fl_3.tscn")
 
 func _ready() -> void:
 	score_time()

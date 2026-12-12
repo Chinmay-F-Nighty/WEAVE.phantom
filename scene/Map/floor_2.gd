@@ -14,15 +14,15 @@ var running_dude_path := "res://scene/RunninDude/runnin_dude.tscn"
 var running_dude: PackedScene = load(running_dude_path)
 var dude_timer: Timer
 
-@export var obelisk_interval: float = 10
-@export var obelisk_lifetime: float = 20
+@export var obelisk_interval: float = 20
+@export var obelisk_lifetime: float = 10
 var obelisk_path:= "res://scene/OBELISKfl2/obelisk.tscn"
 var obelisk_scene: PackedScene = load(obelisk_path)
 var obelisk_timer : Timer
 
 @export var void_interval: float = 5
 @export var void_lifetime: float = 10
-var void_path := "res://scene/void.tscn"
+var void_path := "res://scene/VOID/void.tscn"
 var void_scene: PackedScene = load(void_path)
 var void_timer : Timer
 
@@ -73,6 +73,7 @@ func obelisk_spawn():
 	var screen_center = get_viewport().get_visible_rect().size / 2.0
 	obelisk.position = screen_center
 	add_child(obelisk)
+	get_tree().create_timer(obelisk_lifetime).timeout.connect(obelisk.queue_free)
 
 func lava_spawn():
 	if not floor2:

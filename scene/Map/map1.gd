@@ -118,7 +118,6 @@ func spawn_boulder() -> void:
 		return
 		
 	var chosen_cell = valid_cells.pick_random()
-	print("cells: ", valid_cells.size(), " chosen: ", chosen_cell)
 	var boulder = boulder_scene.instantiate()
 	add_child(boulder)	
 	boulder.global_position = tilemap.to_global(tilemap.map_to_local(chosen_cell))

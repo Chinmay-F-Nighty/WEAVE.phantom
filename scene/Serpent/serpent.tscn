@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://ei4sl1svahk8"]
+
+[ext_resource type="Texture2D" uid="uid://4sgu67s0e5ao" path="res://Images/FLOOR 3.png" id="1_eoj52"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6crd"]
+atlas = ExtResource("1_eoj52")
+region = Rect2(48, 1, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3dqdv"]
+atlas = ExtResource("1_eoj52")
+region = Rect2(48, 17, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hae68"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6crd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3dqdv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hae68"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rgf7s"]
+size = Vector2(155, 13)
+
+[node name="Serpent" type="Node2D" unique_id=526594911]
+
+[node name="SerpentBdy" type="Node2D" parent="." unique_id=2015006458]
+position = Vector2(0, -0.185)
+
+[node name="Body1" type="Sprite2D" parent="SerpentBdy" unique_id=2101751386]
+position = Vector2(-159, 51.184998)
+texture = ExtResource("1_eoj52")
+region_enabled = true
+region_rect = Rect2(-0.43107986, -0.4095192, 49.575653, 16.827)
+
+[node name="Body4" type="Sprite2D" parent="SerpentBdy/Body1" unique_id=885073657]
+position = Vector2(101.020004, -0.31000137)
+texture = ExtResource("1_eoj52")
+region_enabled = true
+region_rect = Rect2(16.123571, -0.4095192, 30.9611, 16.827)
+
+[node name="Body2" type="Sprite2D" parent="SerpentBdy/Body1" unique_id=1598371001]
+position = Vector2(39.144997, -0.31000137)
+texture = ExtResource("1_eoj52")
+region_enabled = true
+region_rect = Rect2(16.123571, -0.4095192, 30.9611, 16.827)
+
+[node name="Body3" type="Sprite2D" parent="SerpentBdy/Body1" unique_id=110446443]
+position = Vector2(70.08501, -0.31000137)
+texture = ExtResource("1_eoj52")
+region_enabled = true
+region_rect = Rect2(16.123571, -0.4095192, 30.9611, 16.827)
+
+[node name="Body5" type="Sprite2D" parent="SerpentBdy/Body1" unique_id=230920041]
+position = Vector2(131.985, -0.31)
+texture = ExtResource("1_eoj52")
+region_enabled = true
+region_rect = Rect2(16.123571, -0.4095192, 30.9611, 16.827)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="SerpentBdy/Body1" unique_id=641231115]
+position = Vector2(155, 0.18500137)
+sprite_frames = SubResource("SpriteFrames_hae68")
+frame_progress = 0.49420285
+
+[node name="SerpentHitbox" type="ShapeCast2D" parent="." unique_id=129817211]
+position = Vector2(-2.01, 51)
+shape = SubResource("RectangleShape2D_hae68")
+target_position = Vector2(0, 0)
+
+[node name="SerpentCollision" type="CollisionShape2D" parent="." unique_id=1867456504]
+position = Vector2(-89.5, 52.5)
+shape = SubResource("RectangleShape2D_rgf7s")

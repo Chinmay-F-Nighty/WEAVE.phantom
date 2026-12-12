@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bfvwp36tlm5s1"]
+
+[ext_resource type="PackedScene" uid="uid://c5jklw3cxeep3" path="res://scene/Player/player.tscn" id="1_oj30t"]
+[ext_resource type="PackedScene" uid="uid://cmuctsvttr3le" path="res://scene/Map/floor_3.tscn" id="2_a2b10"]
+
+[sub_resource type="Environment" id="Environment_l5xn4"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 2.82
+
+[node name="Floor_3" type="Node" unique_id=1287494707]
+
+[node name="Player" parent="." unique_id=952662372 groups=["Player"] instance=ExtResource("1_oj30t")]
+z_index = 1
+
+[node name="Floor3" parent="." unique_id=740976431 instance=ExtResource("2_a2b10")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1376540056]
+environment = SubResource("Environment_l5xn4")
