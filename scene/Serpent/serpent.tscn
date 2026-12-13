@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://ei4sl1svahk8"]
 
 [ext_resource type="Texture2D" uid="uid://4sgu67s0e5ao" path="res://Images/FLOOR 3.png" id="1_eoj52"]
+[ext_resource type="Script" uid="uid://cs1hgxf7amxsg" path="res://scene/Serpent/serpent.gd" id="1_y6crd"]
+[ext_resource type="Script" uid="uid://dqrvf35ydiljc" path="res://scene/Serpent/serpent_hitbox.gd" id="3_3dqdv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y6crd"]
 atlas = ExtResource("1_eoj52")
@@ -20,8 +22,8 @@ animations = [{
 "texture": SubResource("AtlasTexture_3dqdv")
 }],
 "loop": 1,
-"name": &"default",
-"speed": 2.0
+"name": &"Eating",
+"speed": 4.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hae68"]
@@ -29,7 +31,8 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rgf7s"]
 size = Vector2(155, 13)
 
-[node name="Serpent" type="Node2D" unique_id=526594911]
+[node name="Serpent" type="CharacterBody2D" unique_id=1434035117]
+script = ExtResource("1_y6crd")
 
 [node name="SerpentBdy" type="Node2D" parent="." unique_id=2015006458]
 position = Vector2(0, -0.185)
@@ -64,15 +67,25 @@ texture = ExtResource("1_eoj52")
 region_enabled = true
 region_rect = Rect2(16.123571, -0.4095192, 30.9611, 16.827)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="SerpentBdy/Body1" unique_id=641231115]
+[node name="Serpent_anim" type="AnimatedSprite2D" parent="SerpentBdy/Body1" unique_id=641231115]
+z_index = 1
 position = Vector2(155, 0.18500137)
 sprite_frames = SubResource("SpriteFrames_hae68")
-frame_progress = 0.49420285
+animation = &"Eating"
+
+[node name="Line2D" type="Line2D" parent="SerpentBdy/Body1" unique_id=565607524]
+position = Vector2(173.8, 0)
+scale = Vector2(15.38, 1)
+points = PackedVector2Array(-0.55999756, 3.8146973e-06, 7.4400024, 3.8146973e-06, 17.440002, 3.8146973e-06)
+default_color = Color(1, 0, 0, 0.53000003)
 
 [node name="SerpentHitbox" type="ShapeCast2D" parent="." unique_id=129817211]
-position = Vector2(-2.01, 51)
+position = Vector2(-2.01, 52.26)
+scale = Vector2(1, 0.61)
 shape = SubResource("RectangleShape2D_hae68")
 target_position = Vector2(0, 0)
+collision_mask = 2
+script = ExtResource("3_3dqdv")
 
 [node name="SerpentCollision" type="CollisionShape2D" parent="." unique_id=1867456504]
 position = Vector2(-89.5, 52.5)

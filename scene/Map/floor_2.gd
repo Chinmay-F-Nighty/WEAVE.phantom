@@ -47,6 +47,7 @@ func void_spawn():
 	
 	if not floor2:
 		return
+	#Locate Spawn Cells
 	var valid_cells: Array[Vector2i] = floor2.get_used_cells()
 	if valid_cells.is_empty():
 		return
@@ -81,6 +82,9 @@ func lava_spawn():
 	var valid_cells: Array[Vector2i] = floor2.get_used_cells()	
 	if valid_cells.is_empty():
 		return
+		
+		
+	#Locate Spawn Cells
 	var center_cell: Vector2i = valid_cells.pick_random()
 		
 	#3x3 Grid Loop
@@ -105,6 +109,8 @@ func spawn_lava():
 func dude_spawn():
 	if not floor2:
 		return
+		
+	#Locate Spawn Cells
 	var valid_cells: Array[Vector2i] = wall2.get_used_cells()	
 	if valid_cells.is_empty():
 		return

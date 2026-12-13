@@ -7,7 +7,7 @@ var character_direction : Vector2
 var is_dead: bool = false
 var speed_multiplier: float = 1.0
 var at_center:bool = false
-var hp: int = 10000
+var hp: int = 100
 
 func take_damage(amount: int) -> void:
 	if is_dead:
@@ -27,7 +27,7 @@ func take_damage(amount: int) -> void:
 		mat.set_shader_parameter("dissolve_amount", 0.0)
 		if is_inside_tree():
 			get_tree().change_scene_to_file("res://scene/Menu/Deathscreen/death_screen.tscn")
-		
+
 func slow_down(slowed: bool) -> void:
 	if slowed == false:
 		return

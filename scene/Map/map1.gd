@@ -54,6 +54,8 @@ func spawn_cannon() -> void:
 		return
 	if not floor1:
 		return
+
+	#Locate Spawn Cells
 	var valid_cells: Array[Vector2i] = []	
 	
 	for cell in get_used_cells(FLOOR_LAYER):
@@ -109,6 +111,7 @@ func spawn_boulder() -> void:
 		return
 	var valid_cells: Array[Vector2i] = []	
 	
+	#Locate Spawn Cells
 	for cell in get_used_cells(FLOOR_LAYER):
 		var is_wall = get_cell_source_id(WALL_LAYER,cell) != -1
 		if not is_wall:
@@ -172,6 +175,7 @@ func mud_spawn()-> void:
 		return
 	var valid_cells: Array[Vector2i] = []	
 	
+	#Locate Spawn Cells
 	for cell in get_used_cells(FLOOR_LAYER):
 		var is_wall = get_cell_source_id(WALL_LAYER,cell) != -1
 		if not is_wall:
