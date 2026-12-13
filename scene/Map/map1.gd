@@ -43,6 +43,8 @@ func score_sys() -> void:
 		cannon_lifetime = 0
 		boulder_lifetime = 0
 		saw_lifetime = 0
+#CANNON STUFF STARt
+#Code for rotating the cannon to face the center and spawning on Wall tiles.
 func spawn_cannon() -> void:
 	if not ResourceLoader.exists(cannon_path):
 		push_error("FILE DOES NOT EXIST AT: " + cannon_path)
@@ -83,6 +85,7 @@ func get_open_direction(cell: Vector2i) -> Vector2i:
 		if wall:
 			away -= dir
 	return away
+#Code for spawn duration and interval of cannon.
 func _timer() -> void:
 	spawn_cannon()
 	cannon_timer.wait_time = max(cannon_timer.wait_time * 0.95, 1)
@@ -97,6 +100,7 @@ func cannon_spawn() -> void:
 	
 #CANNON STUFF END
 #BOULDER STUFF
+#Choose where to spawn 2 boulders among floor tiles.
 func spawn_boulder() -> void:
 	
 	if not ResourceLoader.exists(boulder_path):
@@ -134,13 +138,14 @@ func boulder_spawn() -> void:
 	boulder_timer.autostart = true
 	boulder_timer.timeout.connect(spawn_two_boulder)
 	add_child(boulder_timer)
-	
+#Duplicates boulder into 2.
 func spawn_two_boulder() -> void:
 	for i in range (2):
 		spawn_boulder()
 #BOULDEDR STUFF END
 
 #SPINNING SAW
+#spawn saw on 1 of 4 markr positions.
 func spawn_saw() -> void:
 	if not floor1:
 		return
@@ -159,6 +164,7 @@ func saw_spawn() -> void:
 	saw_timer.timeout.connect(spawn_saw)
 	add_child(saw_timer)
 #MUD
+#Spawns mud on random floor tile.
 func spawn_mud() -> void:
 	if mud_lifetime == null:
 		return

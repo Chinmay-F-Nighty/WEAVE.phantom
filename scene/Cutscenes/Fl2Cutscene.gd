@@ -1,7 +1,7 @@
 extends Control
 
 
-# Called when the node enters the scene tree for the first time.
+#play cutscene anim and then changes scene.
 func _ready() -> void:
 	$AnimationPlayer.play("Cutscene to floor 2")
 	await get_tree().create_timer(4).timeout

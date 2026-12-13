@@ -11,18 +11,19 @@ var serp_timer: Timer
 @export var margin_bottom: float = 32.0
 
 
-
+#Parameters for floors.
 var floor1: bool = false
 var Floor2: bool = false
 var Floor3: bool = true
 
+#Score sys same as floor 1 n 2
 func score_sys() -> void:
 	
 	if Floor3 and GlobalVar.score >= 50:
 		Floor3 = false
 		await get_tree().create_timer(4).timeout
 		serp_lifetime = 0
-
+#Spawns serpent at random y lvl off the leftside of screen.
 func serpent() -> void:
 	if not Floor3:
 		return

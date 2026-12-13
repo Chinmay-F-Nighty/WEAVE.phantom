@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var laser = $RayCast2D
 @onready var canon_anim: AnimatedSprite2D = $Canon
+#Plays animation
 func _ready() -> void:
 	canon_anim.play("charging")
 	laser.is_casting = false

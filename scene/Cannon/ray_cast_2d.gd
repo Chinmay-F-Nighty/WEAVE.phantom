@@ -7,7 +7,7 @@ extends RayCast2D
 @export var end_offset := Vector2(6, 5)
 var can_dmg: bool = true
 
-
+#Find target position, end position and Collisions and playerkill code.
 func _physics_process(delta: float) -> void:
 	
 	target_position.x = move_toward(
@@ -31,6 +31,7 @@ func _physics_process(delta: float) -> void:
 		line_2d.set_point_position(1, laser_end_position)
 	
 
+#ray cast casting script.
 @export var is_casting := false: set = set_is_casting
 
 func set_is_casting(new_value: bool) -> void:
@@ -49,7 +50,7 @@ func set_is_casting(new_value: bool) -> void:
 		
 @export var color := Color.WHITE: set = set_color
 @onready var line_2d: Line2D = $Line2D
-
+#Line2d Color.
 func set_color(new_color: Color) -> void:
 	color = new_color
 	if line_2d == null:

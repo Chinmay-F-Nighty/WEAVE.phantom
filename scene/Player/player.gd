@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+#VARIABLES
 var speed : int
 var screen_size : Vector2
 var character_direction : Vector2
@@ -9,6 +10,7 @@ var speed_multiplier: float = 1.0
 var at_center:bool = false
 var hp: int = 100
 
+#take_dmg and slow_down will respectivly kill the player and slow it down.
 func take_damage(amount: int) -> void:
 	if is_dead:
 		return
@@ -35,7 +37,8 @@ func slow_down(slowed: bool) -> void:
 		speed_multiplier *= 0.3
 		await get_tree().create_timer(3).timeout
 		speed_multiplier = 1
-		
+
+
 func _process(_delta: float) -> void:
 	if not at_center and GlobalVar.score > 50:
 		at_center = true
@@ -43,12 +46,13 @@ func _process(_delta: float) -> void:
 		
 		var screen_center = get_viewport_rect().size / 2
 		global_position = screen_center
+#Spawns player in center of screen
 func _ready():
 	screen_size = get_viewport_rect().size
 	position = screen_size / 2
 	speed = 10150
  
-
+#Code for PLayer Input and Player movement.
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		return

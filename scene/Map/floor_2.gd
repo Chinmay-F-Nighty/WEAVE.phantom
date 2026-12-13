@@ -1,7 +1,7 @@
 extends Node2D
 @onready var floor2: TileMapLayer = $Floors2
 @onready var wall2: TileMapLayer = $Walls2
-
+#VARIABLES FOR ALL OBSTACLES.
 @export var lava_interval: float = 2.5 
 @export var lava_lifetime: float = 4.0 
 var lava_path := "res://scene/LAVAFL2/llllava.tscn"
@@ -29,6 +29,8 @@ var void_timer : Timer
 
 var floor1: bool = false
 var Floor2: bool = true
+
+#Score system, same as floor 1
 func score_sys() -> void:
 	if Floor2 and GlobalVar.score >= 50:
 		Floor2 = false
@@ -36,6 +38,9 @@ func score_sys() -> void:
 		void_lifetime = 0
 		lava_lifetime = 0
 		obelisk_lifetime = 0
+
+
+#Spawns void on random floor title.
 func void_spawn():
 	if void_timer == null:
 		await get_tree().create_timer(1).timeout
@@ -57,7 +62,7 @@ func void_spawn():
 	voidhole.global_position = floor2.to_global(wall2.map_to_local(choosen_cell))
 	get_tree().create_timer(void_lifetime).timeout.connect(voidhole.queue_free)	
 	
-
+#Spawn Obelisk at center of game.
 func obelisk_spawn():
 
 	if obelisk_timer == null:
@@ -76,6 +81,7 @@ func obelisk_spawn():
 	add_child(obelisk)
 	get_tree().create_timer(obelisk_lifetime).timeout.connect(obelisk.queue_free)
 
+#Spawn Lava on random floor tile at set intervals.
 func lava_spawn():
 	if not floor2:
 		return
@@ -105,7 +111,7 @@ func spawn_lava():
 	lava_timer.autostart = true
 	lava_timer.timeout.connect(lava_spawn)
 	add_child(lava_timer)
-
+#spawn runnin_dude on random floor tile at set intervals
 func dude_spawn():
 	if not floor2:
 		return
