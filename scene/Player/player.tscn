@@ -228,7 +228,9 @@ animations = [{
 
 [node name="Player" type="CharacterBody2D" unique_id=952662372]
 collision_layer = 2
-collision_mask = 5
+collision_mask = 29
+platform_on_leave = 2
+platform_floor_layers = 4294967279
 script = ExtResource("1_hjaqi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1737166313]

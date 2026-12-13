@@ -31,7 +31,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rgf7s"]
 size = Vector2(155, 13)
 
-[node name="Serpent" type="CharacterBody2D" unique_id=1434035117]
+[node name="Serpent" type="CharacterBody2D" unique_id=364134117]
+collision_layer = 16
+collision_mask = 2
 script = ExtResource("1_y6crd")
 
 [node name="SerpentBdy" type="Node2D" parent="." unique_id=2015006458]
