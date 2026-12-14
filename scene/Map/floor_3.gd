@@ -10,6 +10,13 @@ var serp_timer: Timer
 @export var margin_top: float = 32.0
 @export var margin_bottom: float = 32.0
 
+@export var current_interval: float = 5
+@export var current_lifetime: float = 10
+var current_path := "res://scene/Currentfl3/current.tscn"
+var current_scene: PackedScene = load(current_path)
+var current_timer : Timer
+
+
 
 #Parameters for floors.
 var floor1: bool = false
@@ -42,11 +49,34 @@ func serp_spawn():
 	serp_timer.autostart = true
 	serp_timer.timeout.connect(serpent)
 	add_child(serp_timer)
+
+func current_spawn():
+	if current_timer == null:
+		await get_tree().create_timer(1).timeout
+		current_timer = Timer.new()
+		current_timer.wait_time = current_interval
+		current_timer.autostart = true
+		current_timer.timeout.connect(current_spawn)
+		add_child(current_timer)
+		
+		if not floor3:
+			return
+		#Locate cells for spawning
+		var valid_cells: Array[Vector2i] = floor3.get_used_cells()
+		if valid_cells.is_empty():
+			return
+		var choosen_cell: Vector2i = valid_cells.pick_random()
+		var currenthole = current_scene.instantiate()
+		add_child(currenthole)
+		
+		currenthole.global_position = floor3.to_global(wall3.map_to_local(choosen_cell))
+		get_tree().create_timer(current_lifetime).timeout.connect(currenthole.queue_free)
+			
 	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	serp_spawn()
-
+	current_spawn()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

@@ -1,6 +1,6 @@
 extends Area2D
 @onready var void_anim: AnimatedSprite2D = $Void
-@export var pull_stregnth: float = 300.0
+@export var pull_stregnth: float = 85.0
 var target_player: Node2D = null
 
 # Called when the node enters the scene tree for the first time.
@@ -25,7 +25,6 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		target_player = body
 		
-
 func _on_body_exited(body: Node2D) -> void:
 	if body == target_player:
 		target_player = null

@@ -43,6 +43,7 @@ animations = [{
 radius = 53.15073
 
 [node name="Void" type="Area2D" unique_id=582630014]
+collision_layer = 4
 collision_mask = 2
 gravity_space_override = 2
 gravity_point = true
