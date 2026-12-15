@@ -8,7 +8,7 @@ var character_direction : Vector2
 var is_dead: bool = false
 var speed_multiplier: float = 1.0
 var at_center:bool = false
-var hp: int = 100
+var hp: int = 10000
 
 #take_dmg and slow_down will respectivly kill the player and slow it down.
 func take_damage(amount: int) -> void:

@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://da5hf4yfs60ul"]
+
+[ext_resource type="Texture2D" uid="uid://4sgu67s0e5ao" path="res://Images/FLOOR 3.png" id="1_q25g6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kfwg"]
+atlas = ExtResource("1_q25g6")
+region = Rect2(80, 112, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rgf7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kfwg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rgf7s"]
+size = Vector2(17.5, 16.75)
+
+[sub_resource type="Animation" id="Animation_bflw7"]
+resource_name = "Ink-ANIM"
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.06666667, 0.2, 0.4, 0.56666666, 0.76666665, 0.93333334, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, -1), Vector2(1, -1), Vector2(0, 0), Vector2(0.1431818, -0.1431818), Vector2(-1, -1), Vector2(-0.6193547, -1), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ob7nt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, -1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2dps5"]
+_data = {
+&"Ink-ANIM": SubResource("Animation_bflw7"),
+&"RESET": SubResource("Animation_ob7nt")
+}
+
+[node name="Ink" type="Area2D" unique_id=116816987]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=628890149]
+position = Vector2(1, -1)
+sprite_frames = SubResource("SpriteFrames_rgf7s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=732563824]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_rgf7s")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1775206639]
+libraries/ = SubResource("AnimationLibrary_2dps5")
+
+[node name="InkTimer" type="Timer" parent="." unique_id=33444307]

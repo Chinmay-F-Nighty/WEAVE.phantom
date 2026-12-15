@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bnkw2c857c7wm"]
+
+[ext_resource type="Texture2D" uid="uid://4sgu67s0e5ao" path="res://Images/FLOOR 3.png" id="1_6gur8"]
+[ext_resource type="Script" uid="uid://dnpsvx0dhc72c" path="res://scene/squid/squid.gd" id="1_b2u62"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2u62"]
+atlas = ExtResource("1_6gur8")
+region = Rect2(0, 48, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6mjc5"]
+atlas = ExtResource("1_6gur8")
+region = Rect2(32, 48, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2on7"]
+atlas = ExtResource("1_6gur8")
+region = Rect2(64, 48, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yqvst"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b2u62")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6mjc5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e2on7")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l6cd3"]
+size = Vector2(11.328228, 16.339476)
+
+[node name="squid" type="Area2D" unique_id=1029619670]
+z_index = 4
+script = ExtResource("1_b2u62")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1363949753]
+scale = Vector2(0.62, 0.62)
+sprite_frames = SubResource("SpriteFrames_yqvst")
+animation = &"move"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=848703153]
+position = Vector2(5.9604645e-08, 0.30967027)
+scale = Vector2(0.8827507, -1.261934)
+shape = SubResource("RectangleShape2D_l6cd3")

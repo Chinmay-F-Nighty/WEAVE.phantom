@@ -16,6 +16,11 @@ var current_path := "res://scene/Currentfl3/current.tscn"
 var current_scene: PackedScene = load(current_path)
 var current_timer : Timer
 
+@export var squid_interval: float = 20
+@export var squid_lifetime: float = 10
+var squid_path := "res://scene/squid/squid.tscn"
+var squid_scene: PackedScene = load(squid_path)
+var squid_timer: Timer
 
 
 #Parameters for floors.
@@ -59,7 +64,7 @@ func current_spawn():
 		current_timer.timeout.connect(current_spawn)
 		add_child(current_timer)
 		
-		if not floor3:
+		if not Floor3:
 			return
 		#Locate cells for spawning
 		var valid_cells: Array[Vector2i] = floor3.get_used_cells()
@@ -72,11 +77,42 @@ func current_spawn():
 		currenthole.global_position = floor3.to_global(wall3.map_to_local(choosen_cell))
 		get_tree().create_timer(current_lifetime).timeout.connect(currenthole.queue_free)
 			
+func spawn_squid() -> void:
+	if not Floor3:
+		return
+	#Locate Spawn cells
+	var valid_cells: Array[Vector2i] = wall3.get_used_cells()
+	if valid_cells.is_empty():
+		return
+	var squids_spawn: Vector2i = valid_cells.pick_random()
+	var squid = squid_scene.instantiate()
+	add_child(squid)
+	squid.global_position = floor3.to_global(wall3.map_to_local(squids_spawn))
+	rotation_to_center(squid, squids_spawn)
+	get_tree().create_timer(squid_lifetime).timeout.connect(squid.queue_free)
+
+func rotation_to_center(squid: Node2D, wall_cell: Vector2i) -> void:
+	for neighbor in wall3.get_surrounding_cells(wall_cell):
+		if floor3.get_cell_source_id(neighbor) != -1:
+			var floor_global_pos: Vector2 = floor3.to_global(floor3.map_to_local(neighbor))
+			squid.look_at(floor_global_pos)
+			squid.rotation += PI / 2
+			return
+func squid_spawn() -> void:
+	await get_tree().create_timer(2).timeout
+	spawn_squid()
+	squid_timer = Timer.new()
+	squid_timer.wait_time = squid_interval
+	squid_timer.autostart = true
+	squid_timer.timeout.connect(spawn_squid)
+	add_child(squid_timer)
+	
 	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	serp_spawn()
 	current_spawn()
+	squid_spawn()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

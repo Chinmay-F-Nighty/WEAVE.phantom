@@ -14,6 +14,8 @@ glow_intensity = 2.82
 z_index = 1
 
 [node name="Floor3" parent="." unique_id=740976431 instance=ExtResource("2_a2b10")]
+squid_interval = 8.0
+squid_lifetime = 8.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1376540056]
 environment = SubResource("Environment_l5xn4")
