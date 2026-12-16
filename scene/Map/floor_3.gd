@@ -2,6 +2,7 @@ extends Node2D
 @onready var floor3: TileMapLayer = $floor3
 @onready var wall3: TileMapLayer = $Wall3
 
+
 @export var serp_interval: float = 1
 @export var serp_lifetime: float = 4.0 
 var serp_path := "res://scene/Serpent/serpent.tscn"
@@ -21,6 +22,12 @@ var current_timer : Timer
 var squid_path := "res://scene/squid/squid.tscn"
 var squid_scene: PackedScene = load(squid_path)
 var squid_timer: Timer
+
+@export var ink_interval: float = 1
+@export var ink_lifetime: float = 10
+var ink_path := "res://scene/squid/ink.tscn"
+var ink_scene: PackedScene = load(ink_path)
+var ink_timer: Timer
 
 
 #Parameters for floors.
@@ -91,6 +98,7 @@ func spawn_squid() -> void:
 	rotation_to_center(squid, squids_spawn)
 	get_tree().create_timer(squid_lifetime).timeout.connect(squid.queue_free)
 
+
 func rotation_to_center(squid: Node2D, wall_cell: Vector2i) -> void:
 	for neighbor in wall3.get_surrounding_cells(wall_cell):
 		if floor3.get_cell_source_id(neighbor) != -1:
@@ -108,6 +116,7 @@ func squid_spawn() -> void:
 	add_child(squid_timer)
 	
 	
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	serp_spawn()

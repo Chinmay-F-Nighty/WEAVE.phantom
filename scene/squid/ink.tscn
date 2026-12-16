@@ -58,7 +58,9 @@ _data = {
 &"RESET": SubResource("Animation_ob7nt")
 }
 
-[node name="Ink" type="Area2D" unique_id=116816987]
+[node name="Ink" type="StaticBody2D" unique_id=1301436853]
+collision_layer = 16
+collision_mask = 2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=628890149]
 position = Vector2(1, -1)

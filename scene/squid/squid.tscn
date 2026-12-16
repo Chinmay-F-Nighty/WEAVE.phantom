@@ -48,3 +48,6 @@ animation = &"move"
 position = Vector2(5.9604645e-08, 0.30967027)
 scale = Vector2(0.8827507, -1.261934)
 shape = SubResource("RectangleShape2D_l6cd3")
+
+[node name="Inkspawn" type="Marker2D" parent="." unique_id=418615510]
+position = Vector2(0, 16)
