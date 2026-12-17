@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cxr8dol737jem"]
 
 [ext_resource type="Texture2D" uid="uid://4sgu67s0e5ao" path="res://Images/FLOOR 3.png" id="1_jwaac"]
+[ext_resource type="Script" uid="uid://0dfivgndqgys" path="res://scene/clam/clam.gd" id="1_lx2vv"]
+[ext_resource type="Script" uid="uid://c2vanb126u1gv" path="res://scene/clam/shape_cast_2d.gd" id="3_q0pey"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lx2vv"]
 atlas = ExtResource("1_jwaac")
@@ -27,8 +29,8 @@ animations = [{
 "texture": SubResource("AtlasTexture_p5mht")
 }],
 "loop": 1,
-"name": &"default",
-"speed": 5.0
+"name": &"Close",
+"speed": 1.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hae68"]
@@ -38,14 +40,17 @@ animations = [{
 [node name="Clam" type="Area2D" unique_id=1978484251]
 collision_layer = 8
 collision_mask = 2
+script = ExtResource("1_lx2vv")
 
 [node name="Clam_anim" type="AnimatedSprite2D" parent="." unique_id=1302857812]
 sprite_frames = SubResource("SpriteFrames_7bw3n")
+animation = &"Close"
 
 [node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=1136194228]
 shape = SubResource("RectangleShape2D_hae68")
 target_position = Vector2(0, 0)
 collision_mask = 2
+script = ExtResource("3_q0pey")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1574056822]
 shape = SubResource("CircleShape2D_rgf7s")
