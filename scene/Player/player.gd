@@ -8,8 +8,8 @@ var character_direction : Vector2
 var is_dead: bool = false
 var speed_multiplier: float = 1.0
 var at_center:bool = false
-var hp: int = 10000
-
+var hp: int = 100
+@onready var screen_notifier = $VisibleOnScreenNotifier2D
 
 
 #take_dmg and slow_down will respectivly kill the player and slow it down.
@@ -53,7 +53,6 @@ func _ready():
 	screen_size = get_viewport_rect().size
 	position = screen_size / 2
 	speed = 10150
- 
 #Code for PLayer Input and Player movement.
 func _physics_process(delta: float) -> void:
 	if is_dead:
@@ -95,3 +94,13 @@ func _physics_process(delta: float) -> void:
 		$AnimatedSprite2D.stop()
 		$AnimatedSprite2D.frame = 0
 	
+	
+
+
+func _on_visible_on_screen_notifier_2d_screen_entered() -> void:
+	hp = 100000
+
+
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	await get_tree().create_timer(2).timeout
+	take_damage(100)

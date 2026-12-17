@@ -245,3 +245,8 @@ scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_rgf7s")
 animation = &"Death Anim"
 frame_progress = 0.73451173
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1187652496]
+
+[connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

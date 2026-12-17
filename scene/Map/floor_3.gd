@@ -24,10 +24,16 @@ var squid_scene: PackedScene = load(squid_path)
 var squid_timer: Timer
 
 @export var ink_interval: float = 1
-@export var ink_lifetime: float = 10
+@export var ink_lifetime: float = 1
 var ink_path := "res://scene/squid/ink.tscn"
 var ink_scene: PackedScene = load(ink_path)
 var ink_timer: Timer
+
+@export var clam_interval: float = 5
+@export var clam_lifetime: float = 15
+var clam_path := "res://scene/clam/clam.tscn"
+var clam_scene: PackedScene = load(clam_path)
+var clam_timer: Timer
 
 
 #Parameters for floors.
@@ -71,19 +77,45 @@ func current_spawn():
 		current_timer.timeout.connect(current_spawn)
 		add_child(current_timer)
 		
-		if not Floor3:
-			return
-		#Locate cells for spawning
-		var valid_cells: Array[Vector2i] = floor3.get_used_cells()
-		if valid_cells.is_empty():
-			return
-		var choosen_cell: Vector2i = valid_cells.pick_random()
-		var currenthole = current_scene.instantiate()
-		add_child(currenthole)
+	if not floor3:
+		return
+	#Locate cells for spawning
+	var valid_cells: Array[Vector2i] = floor3.get_used_cells()
+	if valid_cells.is_empty():
+		return
+	var choosen_cell: Vector2i = valid_cells.pick_random()
+	var currenthole = current_scene.instantiate()
+	add_child(currenthole)
+	
+	currenthole.global_position = floor3.to_global(wall3.map_to_local(choosen_cell))
+	get_tree().create_timer(current_lifetime).timeout.connect(currenthole.queue_free)
 		
-		currenthole.global_position = floor3.to_global(wall3.map_to_local(choosen_cell))
-		get_tree().create_timer(current_lifetime).timeout.connect(currenthole.queue_free)
-			
+
+func clam_spawn():
+	if clam_timer == null:
+		await get_tree().create_timer(1).timeout
+		clam_timer = Timer.new()
+		clam_timer.wait_time = clam_interval
+		clam_timer.one_shot = false
+		clam_timer.autostart = true
+		clam_timer.timeout.connect(clam_spawn)
+		add_child(clam_timer)
+		
+	if not floor3:
+		return
+	#locate cells for spawn
+	var valid_cells: Array[Vector2i] = floor3.get_used_cells()
+	if valid_cells.is_empty():
+		return
+	var choosen_cell: Vector2i = valid_cells.pick_random()
+	var clampearl = clam_scene.instantiate()
+	add_child(clampearl)
+	
+	clampearl.global_position = floor3.to_global(wall3.map_to_local(choosen_cell))
+	get_tree().create_timer(clam_lifetime).timeout.connect(clampearl.queue_free)
+		
+		
+
 func spawn_squid() -> void:
 	if not Floor3:
 		return
@@ -115,13 +147,14 @@ func squid_spawn() -> void:
 	squid_timer.timeout.connect(spawn_squid)
 	add_child(squid_timer)
 	
-	
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	serp_spawn()
 	current_spawn()
 	squid_spawn()
+	clam_spawn()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

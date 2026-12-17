@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cxr8dol737jem"]
+
+[ext_resource type="Texture2D" uid="uid://4sgu67s0e5ao" path="res://Images/FLOOR 3.png" id="1_jwaac"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lx2vv"]
+atlas = ExtResource("1_jwaac")
+region = Rect2(112, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0pey"]
+atlas = ExtResource("1_jwaac")
+region = Rect2(128, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p5mht"]
+atlas = ExtResource("1_jwaac")
+region = Rect2(144, 64, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7bw3n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lx2vv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q0pey")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p5mht")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hae68"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rgf7s"]
+
+[node name="Clam" type="Area2D" unique_id=1978484251]
+collision_layer = 8
+collision_mask = 2
+
+[node name="Clam_anim" type="AnimatedSprite2D" parent="." unique_id=1302857812]
+sprite_frames = SubResource("SpriteFrames_7bw3n")
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=1136194228]
+shape = SubResource("RectangleShape2D_hae68")
+target_position = Vector2(0, 0)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1574056822]
+shape = SubResource("CircleShape2D_rgf7s")
