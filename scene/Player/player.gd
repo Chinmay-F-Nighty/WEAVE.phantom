@@ -10,7 +10,8 @@ var speed_multiplier: float = 1.0
 var at_center:bool = false
 var hp: int = 100
 @onready var screen_notifier = $VisibleOnScreenNotifier2D
-
+var is_eaten = false
+var death_timer: float = 1.8
 
 #take_dmg and slow_down will respectivly kill the player and slow it down.
 func take_damage(amount: int) -> void:
@@ -20,14 +21,16 @@ func take_damage(amount: int) -> void:
 	if hp <= 0:
 		is_dead = true
 		velocity =  Vector2.ZERO
+		if is_eaten == true:
+			death_timer = 0
 		animated_sprite_2d.play("Death Anim")
 		var mat := animated_sprite_2d.material as ShaderMaterial
 		if mat:
 			mat.set_shader_parameter("dissolve_amount", 0.0)
 			var tween := create_tween()
 			tween.tween_property(mat,"shader_parameter/dissolve_amount", 1.0,2.3)
-			
-		await get_tree().create_timer(1.8).timeout
+				
+		await get_tree().create_timer(death_timer).timeout
 		mat.set_shader_parameter("dissolve_amount", 0.0)
 		if is_inside_tree():
 			get_tree().change_scene_to_file("res://scene/Menu/Deathscreen/death_screen.tscn")
@@ -39,7 +42,11 @@ func slow_down(slowed: bool) -> void:
 		speed_multiplier *= 0.3
 		await get_tree().create_timer(3).timeout
 		speed_multiplier = 1
-
+func dissapear(is_visible: bool):
+	if not is_visible:
+		is_eaten = true
+		animated_sprite_2d.hide()
+		hide()
 
 func _process(_delta: float) -> void:
 	if not at_center and GlobalVar.score > 50:

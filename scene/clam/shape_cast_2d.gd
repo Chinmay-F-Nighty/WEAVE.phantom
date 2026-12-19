@@ -8,10 +8,13 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
+
 	if is_colliding() and can_dmg:
 		for i in get_collision_count():
 			var collider = get_collider(i)
-			if can_dmg and collider != null and collider.has_method("take_damage"):
-				collider.take_damage(100)
+			if collider != null and collider.has_method("take_damage"):
+				if collider.has_method("dissapear"):
+					collider.dissapear(false)
+				collider.dissapear(false)
 				can_dmg = false
 	pass

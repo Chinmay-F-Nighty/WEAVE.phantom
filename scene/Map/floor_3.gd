@@ -3,7 +3,7 @@ extends Node2D
 @onready var wall3: TileMapLayer = $Wall3
 
 
-@export var serp_interval: float = 1
+@export var serp_interval: float = 0.75
 @export var serp_lifetime: float = 4.0 
 var serp_path := "res://scene/Serpent/serpent.tscn"
 var serp_scene: PackedScene = load(serp_path)

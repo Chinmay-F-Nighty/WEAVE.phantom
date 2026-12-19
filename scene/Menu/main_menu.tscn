@@ -79,13 +79,13 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_jix8l")
 theme_override_styles/hover = SubResource("StyleBoxFlat_glbon")
 text = "Start"
 
-[node name="Button2" type="Button" parent="VBoxContainer" unique_id=1110870220]
+[node name="Controls" type="Button" parent="VBoxContainer" unique_id=1110870220]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_rgf7s")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jix8l")
 theme_override_styles/hover = SubResource("StyleBoxFlat_glbon")
-text = "Exit"
+text = "Controls"
 
 [node name="Label" type="Label" parent="." unique_id=1691741803]
 layout_mode = 1
@@ -114,3 +114,4 @@ offset_bottom = 277.0
 text = "(as a slime)"
 
 [connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="VBoxContainer/Controls" to="." method="_on_controls_pressed"]

@@ -25,12 +25,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_q0pey")
 }, {
-"duration": 1.0,
+"duration": 3.0,
 "texture": SubResource("AtlasTexture_p5mht")
 }],
 "loop": 1,
 "name": &"Close",
-"speed": 1.0
+"speed": 2.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hae68"]
