@@ -9,7 +9,7 @@ For Pixelart, I used Piskel's online editor.
 I was inspired by the undertale bullet hell style combat system and decided to also make the game a bullet-hell.
 This project was made for Hack Club Phantom.
 
-#IMAGES
+
 ## Main Menu
 -<img width="561" height="559" alt="Screenshot 2026-12-19 165742" src="https://github.com/user-attachments/assets/afcd97ae-c108-453b-8728-0a6ac3d27469" />
 ## Floor 1
