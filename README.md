@@ -26,11 +26,11 @@ This project was made for Hack Club Phantom.
 
 ## Controls
 Controls are WASD.
-##Development/How To Play
-https://nightymare.itch.io/weave
-### Demolink
-(itch.io)
-### Development
+
+#Development/How To Play
+1. Demolink
+- https://nightymare.itch.io/weave(itch.io)
+2. Development
 - Install godot version 4+
 - Clone Repository
 - Download and import into Godot
