@@ -1,5 +1,6 @@
 # WEAVE.phantom
 This is a godot game called WEAVE where you will go through 3 floors in a bullet hell style game and your sole goal is to not get hit.
+To get to the next floor you most get a total score of 50 on each floor, which means a total of 50 seconds per floor and 150 seconds in total to beat the game.
 
 ## How this game was Made
 IT was made with Godot Engine using GDscript. 
