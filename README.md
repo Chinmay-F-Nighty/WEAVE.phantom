@@ -11,6 +11,7 @@ This project was made for Hack Club Phantom.
 Controls are WASD.
 
 ##Development/How To Play
+https://nightymare.itch.io/weave
 ### Demolink
 (itch.io)
 ### Development
